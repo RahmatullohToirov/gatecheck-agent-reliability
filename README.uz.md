@@ -8,6 +8,14 @@ Agent Toshkentdan Istanbulga uchish uchun bitta joy band qiladi. Xizmatdan javob
 
 [![Bir xil amallar bir holatda bitta, ikkinchi holatda ikkita buyurtmaga olib keladi](docs/replay.png)](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/#replay/GC0001/fresh/0/open)
 
+## Bir marta uddalash va har safar uddalash o‘rtasida qanday farq bor?
+
+[τ²-bench tajribalarida](https://arxiv.org/abs/2506.07982) 114 ta telekommunikatsiya vazifasining har biri 16 xil sharoitda to‘rt martadan sinovdan o‘tkazilgan. Jami 7 296 ta urinish tahlil qilindi. Shundan 6 384 tasi yangi, 912 tasi avvalgi tadqiqotda ham ishlatilgan. Ikkala tadqiqotda takrorlarni chiqarib tashlaganda **10 832 ta urinish** bor.
+
+Tayyor rejasiz, barcha vositalarni mustaqil boshqargan o4-mini modeliga batafsil yo‘riqnoma berilganda muvaffaqiyatli urinishlar ulushi **67,3% dan 72,1% gacha oshgan**. Ammo to‘rt urinishning barchasida muvaffaqiyatli bajarilgan vazifalar soni **69 tadan 58 taga tushgan**. Besh vazifada natija to‘rttadan to‘rttaga yetgan, 16 tasida esa bu ko‘rsatkich pasaygan.
+
+[Har bir urinishni ko‘rish](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/reliability.html) · [Natijalar jadvali](reports/reliability/README.md) · [Tajriba usuli](RELIABILITY.md) · [Ma’lumotlarni yuklab olish](https://github.com/RahmatullohToirov/gatecheck-agent-reliability/releases/download/v0.4.0/gatecheck-reliability.zip)
+
 ## Xizmat xato qaytarmasa ham vazifa bajarilmay qolishi mumkinmi?
 
 [Sierra Research](https://github.com/sierra-research/tau2-bench) e’lon qilgan 4 448 ta sun’iy muloqot alohida tahlil qilindi. Muvaffaqiyatsiz yakunlangan 1 920 ta urinishning 1 516 tasida agent chaqirgan xizmatlar xato belgisini qaytarmagan. Aksincha, 424 ta urinishda xizmat xato qaytargan bo‘lsa ham, vazifa bajarilgan.
@@ -51,6 +59,7 @@ cd gatecheck-agent-reliability
 python3.11 -m unittest discover -s tests
 python3.11 -m gatecheck.simulator
 python3.11 -m gatecheck.report
+python3.11 -m gatecheck.coordination --export
 diff -rq reports reproduced/reports
 ```
 

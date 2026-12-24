@@ -15,6 +15,9 @@ diff -rq reports reproduced/reports
 cmp docs/data.js reproduced/data.js
 cmp docs/timing-data.js reproduced/timing-data.js
 cmp docs/review-data.js reproduced/review-data.js
+cmp docs/reliability-data.js reproduced/reliability-data.js
+python3.11 -m gatecheck.coordination --export
+(cd reproduced/coordination && shasum -a 256 -c ../../data/coordination/SHA256SUMS.txt)
 ```
 
 For timing changes, run the [timing export and score checks](TIMING.md#4-reproduction) too. The complete browser export must agree byte for byte with the Python generator.
@@ -34,7 +37,7 @@ python tests/browser.py
 ## Evaluation rules
 
 - Fit on training requests only. Keep all worlds for each request in one split. Use [the observation export](README.md#evaluate-your-detector) for test predictions.
-- For external runs, split by task or domain before training. Keep message text and argument values out of the derived dataset. Rebuild against the [pinned sources](EXTERNAL.md#optional-upstream-rebuild) if the importer changes.
+- For external runs, split by task or domain before training. Keep message text and argument values out of the derived dataset. Rebuild against the [pinned sources](EXTERNAL.md#optional-upstream-rebuild) and [telecom variants](RELIABILITY.md#optional-source-verification) if the importer changes.
 - Declare any extra inputs, including a live ledger count. Keep results with additional inputs in a separate row.
 - For new model runs, record the exact prompt, weight revision, runtime and preprocessing. Keep checkpoint files out of Git.
 - Keep the simulator local. Use synthetic requests and properly licensed metadata. Exclude passenger information, credentials and live booking connections.

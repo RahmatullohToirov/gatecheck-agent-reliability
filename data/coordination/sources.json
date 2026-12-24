@@ -1,0 +1,86 @@
+{
+  "gpt-4.1-2025-04-14_telecom-workflow_default_gpt-4.1-2025-04-14_4trials.json": {
+    "bytes": 36650395,
+    "sha256": "edf9d65e122c850966615488e181a51a7c9ff1d7244e6f908aced9dbc5e56960",
+    "blob": "8d04499576a660637f15dfbaf90e90106da6c014",
+    "evaluator": "f125e68a2cdc6161f11a4c611413ea4a0918edac"
+  },
+  "gpt-4.1-2025-04-14_telecom-workflow_no-user-op_gpt-4.1-2025-04-14_4trials.json": {
+    "bytes": 18979307,
+    "sha256": "ae28ecfe2a3870fb739e4d1a2ebd0fc8ade9571e38b4a4c167e5c3716800e749",
+    "blob": "5b6b0bb19c47861801cdb36d1a08796062d4ed7b",
+    "evaluator": "f125e68a2cdc6161f11a4c611413ea4a0918edac"
+  },
+  "gpt-4.1-2025-04-14_telecom-workflow_no-user_gpt-4.1-2025-04-14_4trials.json": {
+    "bytes": 21830832,
+    "sha256": "c2a5208ee3c9dc68f4c539a66244d032b8adb2ac5f33e3339246c3dca8af6c47",
+    "blob": "579ec9f2a70ba0c8ebfa3380b973f0e390c03f70",
+    "evaluator": "f125e68a2cdc6161f11a4c611413ea4a0918edac"
+  },
+  "gpt-4.1-2025-04-14_telecom-workflow_op_gpt-4.1-2025-04-14_4trials.json": {
+    "bytes": 29914505,
+    "sha256": "3d6a5b58e89dc13fd71829ba53000c80768ea36da1851b6ea96a212a116ba7a0",
+    "blob": "ca729ab0e575fb4a85ddbebab49762407017a801",
+    "evaluator": "f125e68a2cdc6161f11a4c611413ea4a0918edac"
+  },
+  "gpt-4.1-2025-04-14_telecom_no-user-op_gpt-4.1-2025-04-14_4trials.json": {
+    "bytes": 17661055,
+    "sha256": "2065bec4a0f9917af8e031624a8ccc3d69a014f7da6761840fc95c1262ce696a",
+    "blob": "a28f81a72a130e6c13a886c96fd39bc2696bc26a",
+    "evaluator": "f125e68a2cdc6161f11a4c611413ea4a0918edac"
+  },
+  "gpt-4.1-2025-04-14_telecom_no-user_gpt-4.1-2025-04-14_4trials.json": {
+    "bytes": 20424962,
+    "sha256": "6dd63dc15ffe0b6e4e79434f4d292b1c0af10db3c91c08e152258795852f8dd1",
+    "blob": "adf312d7d06d79e385991a9a6526681631059bd2",
+    "evaluator": "f125e68a2cdc6161f11a4c611413ea4a0918edac"
+  },
+  "gpt-4.1-2025-04-14_telecom_op_gpt-4.1-2025-04-14_4trials.json": {
+    "bytes": 27807798,
+    "sha256": "16c0bcb5fa4ad621b50141f5f93d73c46557adca86d1894d1686a57603c34f29",
+    "blob": "9f1d32c27e551cdd601950990eb8f5d828489da8",
+    "evaluator": "f125e68a2cdc6161f11a4c611413ea4a0918edac"
+  },
+  "o4-mini-2025-04-16_telecom-workflow_default_gpt-4.1-2025-04-14_4trials.json": {
+    "bytes": 30948963,
+    "sha256": "918bea6c28adb6be4ce308d2897a6549ff06b6852fa2c784143a28c511c7b97f",
+    "blob": "502833b9fac89307a5d2d151bf4377b0cb215082",
+    "evaluator": "f125e68a2cdc6161f11a4c611413ea4a0918edac"
+  },
+  "o4-mini-2025-04-16_telecom-workflow_no-user-op_gpt-4.1-2025-04-14_4trials.json": {
+    "bytes": 12643568,
+    "sha256": "671b820995cd858a3e3abe3da0f6cf943ad9b95220fafa2c729f2e9d8b8c4160",
+    "blob": "3a1020533aefd786bb5c49989cdf1fec418c3bb0",
+    "evaluator": "f125e68a2cdc6161f11a4c611413ea4a0918edac"
+  },
+  "o4-mini-2025-04-16_telecom-workflow_no-user_gpt-4.1-2025-04-14_4trials.json": {
+    "bytes": 19507680,
+    "sha256": "9fa6d8bd2dce2c53d3bf500a4ec914e6f13c9ee83827193301bc5fcfd285cdb0",
+    "blob": "825548c770629508762ef02768c9cdfec0f5ff6f",
+    "evaluator": "f125e68a2cdc6161f11a4c611413ea4a0918edac"
+  },
+  "o4-mini-2025-04-16_telecom-workflow_op_gpt-4.1-2025-04-14_4trials.json": {
+    "bytes": 21110370,
+    "sha256": "c6fc8f601d0bf398d2e06f21aa0b4d832dbfc0998d2b193cd27331578790177d",
+    "blob": "16bf36840afd8bd3bea253124c93991bc2513090",
+    "evaluator": "f125e68a2cdc6161f11a4c611413ea4a0918edac"
+  },
+  "o4-mini-2025-04-16_telecom_no-user-op_gpt-4.1-2025-04-14_4trials.json": {
+    "bytes": 12921123,
+    "sha256": "e4f0e4827bdd36438f6daf80ceecffe7f9fd175cef80ae1f821422cb4e5743c4",
+    "blob": "ea8c72c5d42699cfb6e81f9bedfeb582e00ddb2b",
+    "evaluator": "f125e68a2cdc6161f11a4c611413ea4a0918edac"
+  },
+  "o4-mini-2025-04-16_telecom_no-user_gpt-4.1-2025-04-14_4trials.json": {
+    "bytes": 19167803,
+    "sha256": "b9a1310bcd27fdbb04d1a095812791b12f97fde6b3586063613bcd521490e834",
+    "blob": "c2229c815437b5414a51cf84609bb64752f62a21",
+    "evaluator": "f125e68a2cdc6161f11a4c611413ea4a0918edac"
+  },
+  "o4-mini-2025-04-16_telecom_op_gpt-4.1-2025-04-14_4trials.json": {
+    "bytes": 18335869,
+    "sha256": "b7291c709a0ac3636306355656bcd5f81646b49dc1099454fc392937981a0380",
+    "blob": "491fe17d71a2dd511071d80f8c5dce74f2ed28ee",
+    "evaluator": "f125e68a2cdc6161f11a4c611413ea4a0918edac"
+  }
+}

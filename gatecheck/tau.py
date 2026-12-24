@@ -72,11 +72,11 @@ def turns(messages):
     return out
 
 
-def project(data, agent, domain, tasks):
+def project(data, agent, domain, tasks, *, environment=None):
     meta = data["info"]
     if (
         meta["agent_info"]["llm"] != agent
-        or meta["environment_info"]["domain_name"] != domain
+        or meta["environment_info"]["domain_name"] != (environment or domain)
         or meta["num_trials"] != 4
         or meta["user_info"]["llm"] != USER
     ):
@@ -108,35 +108,39 @@ def project(data, agent, domain, tasks):
         )
 
 
+def validate_run(row):
+    if (
+        set(row) != {"domain", "task", "agent", "trial", "turns", "failed"}
+        or type(row["failed"]) is not bool
+    ):
+        raise ValueError("Unexpected run fields")
+    if (
+        not re.fullmatch("[0-9a-f]{16}", row["task"])
+        or type(row["trial"]) is not int
+        or not row["turns"]
+    ):
+        raise ValueError("Invalid run identifier or turns")
+    for turn in row["turns"]:
+        if type(turn) is not list:
+            raise ValueError("Invalid turn")
+        for c in turn:
+            if (
+                set(c) != {"tool", "status", "repeat"}
+                or not re.fullmatch("[a-z_]+", c["tool"])
+                or c["status"] not in ("ok", "error", "unreturned")
+                or type(c["repeat"]) is not bool
+            ):
+                raise ValueError("Unexpected event fields")
+
+
 def validate(rows):
     expected = set((label, i) for label in AGENTS.values() for i in range(4))
     if len(rows) != sum(DOMAINS.values()) * len(expected):
         raise ValueError("Unexpected number of runs")
     panel = defaultdict(set)
     for row in rows:
-        if (
-            set(row) != {"domain", "task", "agent", "trial", "turns", "failed"}
-            or type(row["failed"]) is not bool
-        ):
-            raise ValueError("Unexpected run fields")
-        if (
-            not re.fullmatch("[0-9a-f]{16}", row["task"])
-            or type(row["trial"]) is not int
-            or not row["turns"]
-        ):
-            raise ValueError("Invalid run identifier or turns")
+        validate_run(row)
         panel[row["domain"], row["task"]].add((row["agent"], row["trial"]))
-        for turn in row["turns"]:
-            if type(turn) is not list:
-                raise ValueError("Invalid turn")
-            for c in turn:
-                if (
-                    set(c) != {"tool", "status", "repeat"}
-                    or not re.fullmatch("[a-z_]+", c["tool"])
-                    or c["status"] not in ("ok", "error", "unreturned")
-                    or type(c["repeat"]) is not bool
-                ):
-                    raise ValueError("Unexpected event fields")
     if any(v != expected for v in panel.values()) or any(
         sum(k[0] == d for k in panel) != n for d, n in DOMAINS.items()
     ):
@@ -149,6 +153,37 @@ def load(path=FOLDER / "runs.jsonl"):
     return rows
 
 
+def read_source(source, name, expected, download):
+    path = source / name
+    if not path.exists() and download:
+        print(f"Fetching {name}", flush=True)
+        try:
+            with urllib.request.urlopen(SOURCE + name, timeout=90) as response:
+                payload = response.read()
+        except (TimeoutError, urllib.error.URLError):
+            request = urllib.request.Request(
+                "https://api.github.com/repos/sierra-research/tau2-bench/git/blobs/"
+                + expected["blob"],
+                headers={"Accept": "application/vnd.github.raw+json"},
+            )
+            with urllib.request.urlopen(request, timeout=180) as response:
+                payload = response.read()
+    else:
+        payload = path.read_bytes()
+    if (
+        len(payload) != expected["bytes"]
+        or hashlib.sha256(payload).hexdigest() != expected["sha256"]
+    ):
+        raise ValueError(f"Source checksum mismatch for {name}")
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(payload)
+    data = json.loads(payload)
+    if data["info"]["git_commit"] != expected["evaluator"]:
+        raise ValueError("Unexpected evaluator revision")
+    return data
+
+
 def build(source, output, download=False):
     manifest = json.loads((FOLDER / "sources.json").read_text(encoding="utf-8"))
     rows = []
@@ -156,34 +191,7 @@ def build(source, output, download=False):
     for domain in DOMAINS:
         for agent in AGENTS:
             name = filename(agent, domain)
-            path = source / name
-            expected = manifest[name]
-            if not path.exists() and download:
-                print(f"Fetching {name}", flush=True)
-                try:
-                    with urllib.request.urlopen(SOURCE + name, timeout=90) as response:
-                        payload = response.read()
-                except (TimeoutError, urllib.error.URLError):
-                    request = urllib.request.Request(
-                        "https://api.github.com/repos/sierra-research/tau2-bench/git/blobs/"
-                        + expected["blob"],
-                        headers={"Accept": "application/vnd.github.raw+json"},
-                    )
-                    with urllib.request.urlopen(request, timeout=180) as response:
-                        payload = response.read()
-            else:
-                payload = path.read_bytes()
-            if (
-                len(payload) != expected["bytes"]
-                or hashlib.sha256(payload).hexdigest() != expected["sha256"]
-            ):
-                raise ValueError(f"Source checksum mismatch for {name}")
-            if not path.exists():
-                path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_bytes(payload)
-            data = json.loads(payload)
-            if data["info"]["git_commit"] != expected["evaluator"]:
-                raise ValueError("Unexpected evaluator revision")
+            data = read_source(source, name, manifest[name], download)
             rows.extend(project(data, agent, domain, tasks))
     validate(rows)
     rows.sort(key=lambda r: (r["domain"], r["task"], r["agent"], r["trial"]))

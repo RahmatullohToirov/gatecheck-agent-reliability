@@ -1,0 +1,1088 @@
+{
+  "tasks": 114,
+  "runs": 7296,
+  "bootstrap": {
+    "seed": 2406,
+    "draws": 5000
+  },
+  "training": {
+    "n": 2577,
+    "weights": [
+      -1.1748817699,
+      0.2577465562,
+      -0.2224035785,
+      -0.0010134909,
+      0.5026035736,
+      -0.2497063804,
+      0.0218144012,
+      0.0579648198,
+      -0.0416185711,
+      -0.1131619367,
+      0.0648469576
+    ]
+  },
+  "cells": [
+    {
+      "agent": "GPT-4.1",
+      "control": "shared",
+      "plan": "none",
+      "policy": "standard",
+      "curve": [
+        {
+          "k": 1,
+          "every": 0.34210526,
+          "any": 0.34210526
+        },
+        {
+          "k": 2,
+          "every": 0.25877193,
+          "any": 0.4254386
+        },
+        {
+          "k": 3,
+          "every": 0.21929825,
+          "any": 0.46929825
+        },
+        {
+          "k": 4,
+          "every": 0.19298246,
+          "any": 0.5
+        }
+      ],
+      "histogram": [
+        57,
+        14,
+        9,
+        12,
+        22
+      ],
+      "monitor": {
+        "eligible": 456,
+        "failures": 300,
+        "auc": 0.42257479
+      }
+    },
+    {
+      "agent": "GPT-4.1",
+      "control": "shared",
+      "plan": "none",
+      "policy": "workflow",
+      "curve": [
+        {
+          "k": 1,
+          "every": 0.51754386,
+          "any": 0.51754386
+        },
+        {
+          "k": 2,
+          "every": 0.4122807,
+          "any": 0.62280702
+        },
+        {
+          "k": 3,
+          "every": 0.36842105,
+          "any": 0.68421053
+        },
+        {
+          "k": 4,
+          "every": 0.34210526,
+          "any": 0.72807018
+        }
+      ],
+      "histogram": [
+        31,
+        20,
+        12,
+        12,
+        39
+      ],
+      "monitor": {
+        "eligible": 454,
+        "failures": 219,
+        "auc": 0.46215875
+      }
+    },
+    {
+      "agent": "GPT-4.1",
+      "control": "shared",
+      "plan": "oracle",
+      "policy": "standard",
+      "curve": [
+        {
+          "k": 1,
+          "every": 0.72807018,
+          "any": 0.72807018
+        },
+        {
+          "k": 2,
+          "every": 0.65497076,
+          "any": 0.80116959
+        },
+        {
+          "k": 3,
+          "every": 0.61622807,
+          "any": 0.83552632
+        },
+        {
+          "k": 4,
+          "every": 0.5877193,
+          "any": 0.85964912
+        }
+      ],
+      "histogram": [
+        16,
+        11,
+        7,
+        13,
+        67
+      ],
+      "monitor": {
+        "eligible": 438,
+        "failures": 124,
+        "auc": 0.50947709
+      }
+    },
+    {
+      "agent": "GPT-4.1",
+      "control": "shared",
+      "plan": "oracle",
+      "policy": "workflow",
+      "curve": [
+        {
+          "k": 1,
+          "every": 0.56578947,
+          "any": 0.56578947
+        },
+        {
+          "k": 2,
+          "every": 0.48099415,
+          "any": 0.6505848
+        },
+        {
+          "k": 3,
+          "every": 0.43201754,
+          "any": 0.68640351
+        },
+        {
+          "k": 4,
+          "every": 0.39473684,
+          "any": 0.71052632
+        }
+      ],
+      "histogram": [
+        33,
+        11,
+        8,
+        17,
+        45
+      ],
+      "monitor": {
+        "eligible": 435,
+        "failures": 189,
+        "auc": 0.36389642
+      }
+    },
+    {
+      "agent": "GPT-4.1",
+      "control": "solo",
+      "plan": "none",
+      "policy": "standard",
+      "curve": [
+        {
+          "k": 1,
+          "every": 0.51535088,
+          "any": 0.51535088
+        },
+        {
+          "k": 2,
+          "every": 0.40350877,
+          "any": 0.62719298
+        },
+        {
+          "k": 3,
+          "every": 0.35526316,
+          "any": 0.69078947
+        },
+        {
+          "k": 4,
+          "every": 0.3245614,
+          "any": 0.73684211
+        }
+      ],
+      "histogram": [
+        30,
+        21,
+        12,
+        14,
+        37
+      ],
+      "monitor": {
+        "eligible": 456,
+        "failures": 221,
+        "auc": 0.49963416
+      }
+    },
+    {
+      "agent": "GPT-4.1",
+      "control": "solo",
+      "plan": "none",
+      "policy": "workflow",
+      "curve": [
+        {
+          "k": 1,
+          "every": 0.68421053,
+          "any": 0.68421053
+        },
+        {
+          "k": 2,
+          "every": 0.60087719,
+          "any": 0.76754386
+        },
+        {
+          "k": 3,
+          "every": 0.55482456,
+          "any": 0.80482456
+        },
+        {
+          "k": 4,
+          "every": 0.52631579,
+          "any": 0.8245614
+        }
+      ],
+      "histogram": [
+        20,
+        9,
+        12,
+        13,
+        60
+      ],
+      "monitor": {
+        "eligible": 456,
+        "failures": 144,
+        "auc": 0.24537037
+      }
+    },
+    {
+      "agent": "GPT-4.1",
+      "control": "solo",
+      "plan": "oracle",
+      "policy": "standard",
+      "curve": [
+        {
+          "k": 1,
+          "every": 0.72149123,
+          "any": 0.72149123
+        },
+        {
+          "k": 2,
+          "every": 0.62573099,
+          "any": 0.81725146
+        },
+        {
+          "k": 3,
+          "every": 0.5877193,
+          "any": 0.875
+        },
+        {
+          "k": 4,
+          "every": 0.57017544,
+          "any": 0.9122807
+        }
+      ],
+      "histogram": [
+        10,
+        17,
+        14,
+        8,
+        65
+      ],
+      "monitor": {
+        "eligible": 438,
+        "failures": 119,
+        "auc": 0.53643213
+      }
+    },
+    {
+      "agent": "GPT-4.1",
+      "control": "solo",
+      "plan": "oracle",
+      "policy": "workflow",
+      "curve": [
+        {
+          "k": 1,
+          "every": 0.74780702,
+          "any": 0.74780702
+        },
+        {
+          "k": 2,
+          "every": 0.6505848,
+          "any": 0.84502924
+        },
+        {
+          "k": 3,
+          "every": 0.59429825,
+          "any": 0.88596491
+        },
+        {
+          "k": 4,
+          "every": 0.56140351,
+          "any": 0.90350877
+        }
+      ],
+      "histogram": [
+        11,
+        8,
+        16,
+        15,
+        64
+      ],
+      "monitor": {
+        "eligible": 455,
+        "failures": 114,
+        "auc": 0.4583269
+      }
+    },
+    {
+      "agent": "o4-mini",
+      "control": "shared",
+      "plan": "none",
+      "policy": "standard",
+      "curve": [
+        {
+          "k": 1,
+          "every": 0.42105263,
+          "any": 0.42105263
+        },
+        {
+          "k": 2,
+          "every": 0.32894737,
+          "any": 0.51315789
+        },
+        {
+          "k": 3,
+          "every": 0.2872807,
+          "any": 0.56359649
+        },
+        {
+          "k": 4,
+          "every": 0.26315789,
+          "any": 0.59649123
+        }
+      ],
+      "histogram": [
+        46,
+        15,
+        12,
+        11,
+        30
+      ],
+      "monitor": {
+        "eligible": 453,
+        "failures": 262,
+        "auc": 0.5621478
+      }
+    },
+    {
+      "agent": "o4-mini",
+      "control": "shared",
+      "plan": "none",
+      "policy": "workflow",
+      "curve": [
+        {
+          "k": 1,
+          "every": 0.59429825,
+          "any": 0.59429825
+        },
+        {
+          "k": 2,
+          "every": 0.49122807,
+          "any": 0.69736842
+        },
+        {
+          "k": 3,
+          "every": 0.43640351,
+          "any": 0.74561404
+        },
+        {
+          "k": 4,
+          "every": 0.39473684,
+          "any": 0.78070175
+        }
+      ],
+      "histogram": [
+        25,
+        16,
+        9,
+        19,
+        45
+      ],
+      "monitor": {
+        "eligible": 456,
+        "failures": 185,
+        "auc": 0.51362322
+      }
+    },
+    {
+      "agent": "o4-mini",
+      "control": "shared",
+      "plan": "oracle",
+      "policy": "standard",
+      "curve": [
+        {
+          "k": 1,
+          "every": 0.9627193,
+          "any": 0.9627193
+        },
+        {
+          "k": 2,
+          "every": 0.93128655,
+          "any": 0.99415205
+        },
+        {
+          "k": 3,
+          "every": 0.90570175,
+          "any": 1.0
+        },
+        {
+          "k": 4,
+          "every": 0.88596491,
+          "any": 1.0
+        }
+      ],
+      "histogram": [
+        0,
+        0,
+        4,
+        9,
+        101
+      ],
+      "monitor": {
+        "eligible": 388,
+        "failures": 16,
+        "auc": 0.26579301
+      }
+    },
+    {
+      "agent": "o4-mini",
+      "control": "shared",
+      "plan": "oracle",
+      "policy": "workflow",
+      "curve": [
+        {
+          "k": 1,
+          "every": 0.87938596,
+          "any": 0.87938596
+        },
+        {
+          "k": 2,
+          "every": 0.80409357,
+          "any": 0.95467836
+        },
+        {
+          "k": 3,
+          "every": 0.75219298,
+          "any": 0.97807018
+        },
+        {
+          "k": 4,
+          "every": 0.71052632,
+          "any": 0.99122807
+        }
+      ],
+      "histogram": [
+        1,
+        6,
+        7,
+        19,
+        81
+      ],
+      "monitor": {
+        "eligible": 398,
+        "failures": 53,
+        "auc": 0.40637134
+      }
+    },
+    {
+      "agent": "o4-mini",
+      "control": "solo",
+      "plan": "none",
+      "policy": "standard",
+      "curve": [
+        {
+          "k": 1,
+          "every": 0.67324561,
+          "any": 0.67324561
+        },
+        {
+          "k": 2,
+          "every": 0.64619883,
+          "any": 0.7002924
+        },
+        {
+          "k": 3,
+          "every": 0.625,
+          "any": 0.70614035
+        },
+        {
+          "k": 4,
+          "every": 0.60526316,
+          "any": 0.71052632
+        }
+      ],
+      "histogram": [
+        33,
+        2,
+        1,
+        9,
+        69
+      ],
+      "monitor": {
+        "eligible": 434,
+        "failures": 149,
+        "auc": 0.37806429
+      }
+    },
+    {
+      "agent": "o4-mini",
+      "control": "solo",
+      "plan": "none",
+      "policy": "workflow",
+      "curve": [
+        {
+          "k": 1,
+          "every": 0.72149123,
+          "any": 0.72149123
+        },
+        {
+          "k": 2,
+          "every": 0.61549708,
+          "any": 0.82748538
+        },
+        {
+          "k": 3,
+          "every": 0.55263158,
+          "any": 0.87061404
+        },
+        {
+          "k": 4,
+          "every": 0.50877193,
+          "any": 0.89473684
+        }
+      ],
+      "histogram": [
+        12,
+        11,
+        13,
+        20,
+        58
+      ],
+      "monitor": {
+        "eligible": 438,
+        "failures": 127,
+        "auc": 0.39061195
+      }
+    },
+    {
+      "agent": "o4-mini",
+      "control": "solo",
+      "plan": "oracle",
+      "policy": "standard",
+      "curve": [
+        {
+          "k": 1,
+          "every": 0.98903509,
+          "any": 0.98903509
+        },
+        {
+          "k": 2,
+          "every": 0.97807018,
+          "any": 1.0
+        },
+        {
+          "k": 3,
+          "every": 0.96710526,
+          "any": 1.0
+        },
+        {
+          "k": 4,
+          "every": 0.95614035,
+          "any": 1.0
+        }
+      ],
+      "histogram": [
+        0,
+        0,
+        0,
+        5,
+        109
+      ],
+      "monitor": {
+        "eligible": 389,
+        "failures": 5,
+        "auc": 0.34661458
+      }
+    },
+    {
+      "agent": "o4-mini",
+      "control": "solo",
+      "plan": "oracle",
+      "policy": "workflow",
+      "curve": [
+        {
+          "k": 1,
+          "every": 0.90350877,
+          "any": 0.90350877
+        },
+        {
+          "k": 2,
+          "every": 0.84210526,
+          "any": 0.96491228
+        },
+        {
+          "k": 3,
+          "every": 0.79824561,
+          "any": 0.98245614
+        },
+        {
+          "k": 4,
+          "every": 0.76315789,
+          "any": 0.99122807
+        }
+      ],
+      "histogram": [
+        1,
+        4,
+        6,
+        16,
+        87
+      ],
+      "monitor": {
+        "eligible": 379,
+        "failures": 42,
+        "auc": 0.36781122
+      }
+    }
+  ],
+  "contrasts": [
+    {
+      "agent": "GPT-4.1",
+      "control": "shared",
+      "contrast": "none",
+      "one": {
+        "delta": 0.1754386,
+        "interval": [
+          0.11622807,
+          0.23245614
+        ],
+        "higher": 52,
+        "lower": 8,
+        "tied": 54
+      },
+      "all_four": {
+        "delta": 0.14912281,
+        "interval": [
+          0.07017544,
+          0.22807018
+        ],
+        "higher": 21,
+        "lower": 4,
+        "tied": 89
+      },
+      "any_four": {
+        "delta": 0.22807018,
+        "interval": [
+          0.14035088,
+          0.31578947
+        ],
+        "higher": 30,
+        "lower": 4,
+        "tied": 80
+      }
+    },
+    {
+      "agent": "GPT-4.1",
+      "control": "shared",
+      "contrast": "oracle",
+      "one": {
+        "delta": -0.1622807,
+        "interval": [
+          -0.22368421,
+          -0.09868421
+        ],
+        "higher": 11,
+        "lower": 46,
+        "tied": 57
+      },
+      "all_four": {
+        "delta": -0.19298246,
+        "interval": [
+          -0.28947368,
+          -0.09649123
+        ],
+        "higher": 6,
+        "lower": 28,
+        "tied": 80
+      },
+      "any_four": {
+        "delta": -0.14912281,
+        "interval": [
+          -0.22807018,
+          -0.07017544
+        ],
+        "higher": 3,
+        "lower": 20,
+        "tied": 91
+      }
+    },
+    {
+      "agent": "GPT-4.1",
+      "control": "shared",
+      "contrast": "interaction",
+      "one": {
+        "delta": -0.3377193,
+        "interval": [
+          -0.41666667,
+          -0.25877193
+        ],
+        "higher": 10,
+        "lower": 68,
+        "tied": 36
+      },
+      "all_four": {
+        "delta": -0.34210526,
+        "interval": [
+          -0.45614035,
+          -0.22807018
+        ],
+        "higher": 5,
+        "lower": 39,
+        "tied": 70
+      },
+      "any_four": {
+        "delta": -0.37719298,
+        "interval": [
+          -0.5,
+          -0.26315789
+        ],
+        "higher": 4,
+        "lower": 40,
+        "tied": 70
+      }
+    },
+    {
+      "agent": "GPT-4.1",
+      "control": "solo",
+      "contrast": "none",
+      "one": {
+        "delta": 0.16885965,
+        "interval": [
+          0.0877193,
+          0.25
+        ],
+        "higher": 48,
+        "lower": 22,
+        "tied": 44
+      },
+      "all_four": {
+        "delta": 0.20175439,
+        "interval": [
+          0.09649123,
+          0.30701754
+        ],
+        "higher": 32,
+        "lower": 9,
+        "tied": 73
+      },
+      "any_four": {
+        "delta": 0.0877193,
+        "interval": [
+          -0.00877193,
+          0.1754386
+        ],
+        "higher": 20,
+        "lower": 10,
+        "tied": 84
+      }
+    },
+    {
+      "agent": "GPT-4.1",
+      "control": "solo",
+      "contrast": "oracle",
+      "one": {
+        "delta": 0.02631579,
+        "interval": [
+          -0.04166667,
+          0.09429825
+        ],
+        "higher": 29,
+        "lower": 30,
+        "tied": 55
+      },
+      "all_four": {
+        "delta": -0.00877193,
+        "interval": [
+          -0.11403509,
+          0.09649123
+        ],
+        "higher": 18,
+        "lower": 19,
+        "tied": 77
+      },
+      "any_four": {
+        "delta": -0.00877193,
+        "interval": [
+          -0.07894737,
+          0.06140351
+        ],
+        "higher": 8,
+        "lower": 9,
+        "tied": 97
+      }
+    },
+    {
+      "agent": "GPT-4.1",
+      "control": "solo",
+      "contrast": "interaction",
+      "one": {
+        "delta": -0.14254386,
+        "interval": [
+          -0.22368421,
+          -0.05482456
+        ],
+        "higher": 22,
+        "lower": 50,
+        "tied": 42
+      },
+      "all_four": {
+        "delta": -0.21052632,
+        "interval": [
+          -0.33333333,
+          -0.0877193
+        ],
+        "higher": 11,
+        "lower": 31,
+        "tied": 72
+      },
+      "any_four": {
+        "delta": -0.09649123,
+        "interval": [
+          -0.21052632,
+          0.01754386
+        ],
+        "higher": 13,
+        "lower": 23,
+        "tied": 78
+      }
+    },
+    {
+      "agent": "o4-mini",
+      "control": "shared",
+      "contrast": "none",
+      "one": {
+        "delta": 0.17324561,
+        "interval": [
+          0.12061404,
+          0.22587719
+        ],
+        "higher": 51,
+        "lower": 9,
+        "tied": 54
+      },
+      "all_four": {
+        "delta": 0.13157895,
+        "interval": [
+          0.06140351,
+          0.20175439
+        ],
+        "higher": 17,
+        "lower": 2,
+        "tied": 95
+      },
+      "any_four": {
+        "delta": 0.18421053,
+        "interval": [
+          0.09649123,
+          0.27192982
+        ],
+        "higher": 26,
+        "lower": 5,
+        "tied": 83
+      }
+    },
+    {
+      "agent": "o4-mini",
+      "control": "shared",
+      "contrast": "oracle",
+      "one": {
+        "delta": -0.08333333,
+        "interval": [
+          -0.11842105,
+          -0.0504386
+        ],
+        "higher": 3,
+        "lower": 27,
+        "tied": 84
+      },
+      "all_four": {
+        "delta": -0.1754386,
+        "interval": [
+          -0.26315789,
+          -0.09649123
+        ],
+        "higher": 3,
+        "lower": 23,
+        "tied": 88
+      },
+      "any_four": {
+        "delta": -0.00877193,
+        "interval": [
+          -0.02631579,
+          0.0
+        ],
+        "higher": 0,
+        "lower": 1,
+        "tied": 113
+      }
+    },
+    {
+      "agent": "o4-mini",
+      "control": "shared",
+      "contrast": "interaction",
+      "one": {
+        "delta": -0.25657895,
+        "interval": [
+          -0.31578947,
+          -0.19736842
+        ],
+        "higher": 7,
+        "lower": 65,
+        "tied": 42
+      },
+      "all_four": {
+        "delta": -0.30701754,
+        "interval": [
+          -0.40350877,
+          -0.21052632
+        ],
+        "higher": 3,
+        "lower": 38,
+        "tied": 73
+      },
+      "any_four": {
+        "delta": -0.19298246,
+        "interval": [
+          -0.28070175,
+          -0.10526316
+        ],
+        "higher": 5,
+        "lower": 27,
+        "tied": 82
+      }
+    },
+    {
+      "agent": "o4-mini",
+      "control": "solo",
+      "contrast": "none",
+      "one": {
+        "delta": 0.04824561,
+        "interval": [
+          0.00438596,
+          0.09210526
+        ],
+        "higher": 28,
+        "lower": 19,
+        "tied": 67
+      },
+      "all_four": {
+        "delta": -0.09649123,
+        "interval": [
+          -0.1754386,
+          -0.02631579
+        ],
+        "higher": 5,
+        "lower": 16,
+        "tied": 93
+      },
+      "any_four": {
+        "delta": 0.18421053,
+        "interval": [
+          0.10526316,
+          0.26315789
+        ],
+        "higher": 23,
+        "lower": 2,
+        "tied": 89
+      }
+    },
+    {
+      "agent": "o4-mini",
+      "control": "solo",
+      "contrast": "oracle",
+      "one": {
+        "delta": -0.08552632,
+        "interval": [
+          -0.125,
+          -0.0504386
+        ],
+        "higher": 2,
+        "lower": 26,
+        "tied": 86
+      },
+      "all_four": {
+        "delta": -0.19298246,
+        "interval": [
+          -0.27192982,
+          -0.11403509
+        ],
+        "higher": 2,
+        "lower": 24,
+        "tied": 88
+      },
+      "any_four": {
+        "delta": -0.00877193,
+        "interval": [
+          -0.02631579,
+          0.0
+        ],
+        "higher": 0,
+        "lower": 1,
+        "tied": 113
+      }
+    },
+    {
+      "agent": "o4-mini",
+      "control": "solo",
+      "contrast": "interaction",
+      "one": {
+        "delta": -0.13377193,
+        "interval": [
+          -0.1995614,
+          -0.07017544
+        ],
+        "higher": 18,
+        "lower": 39,
+        "tied": 57
+      },
+      "all_four": {
+        "delta": -0.09649123,
+        "interval": [
+          -0.21052632,
+          0.01754386
+        ],
+        "higher": 16,
+        "lower": 27,
+        "tied": 71
+      },
+      "any_four": {
+        "delta": -0.19298246,
+        "interval": [
+          -0.28070175,
+          -0.11403509
+        ],
+        "higher": 2,
+        "lower": 23,
+        "tied": 89
+      }
+    }
+  ]
+}

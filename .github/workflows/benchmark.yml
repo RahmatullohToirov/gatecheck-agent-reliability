@@ -33,6 +33,9 @@ jobs:
           cmp docs/data.js reproduced/data.js
           cmp docs/timing-data.js reproduced/timing-data.js
           cmp docs/review-data.js reproduced/review-data.js
+          cmp docs/reliability-data.js reproduced/reliability-data.js
+          python -m gatecheck.coordination --export
+          (cd reproduced/coordination && sha256sum -c ../../data/coordination/SHA256SUMS.txt)
           python -m gatecheck.review export
           python -m gatecheck.review predict
           python -m gatecheck.review score

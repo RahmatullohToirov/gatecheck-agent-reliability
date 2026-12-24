@@ -315,3 +315,9 @@ nav .extended{white-space:pre}
   nav .short{display:inline}
   nav .extended{display:none}
 }
+@media(min-width:761px) and (max-width:875px){
+  .top nav{gap:11px}
+  .top nav a{font-size:13px}
+  nav .short{display:inline}
+  nav .extended{display:none}
+}

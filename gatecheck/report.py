@@ -250,7 +250,7 @@ if __name__ == "__main__":
     parser.add_argument("--models", type=Path, default=DATA / "models")
     parser.add_argument("--timing-models", type=Path, default=DATA / "timing/models")
     args = parser.parse_args()
-    from . import external, timing_report
+    from . import external, stability, timing_report
 
     write_js(build(args.output, args.models), args.site)
     timing_report.build(
@@ -260,3 +260,6 @@ if __name__ == "__main__":
         args.timing_models,
     )
     external.build(args.output / "external", args.site.with_name("review-data.js"))
+    stability.build(
+        args.output / "reliability", args.site.with_name("reliability-data.js")
+    )

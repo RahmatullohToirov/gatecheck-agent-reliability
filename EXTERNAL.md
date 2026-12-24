@@ -6,6 +6,8 @@
 
 [![Two Claude 3.7 Sonnet trials for the same airline task have identical projected tool activity and opposite rewards.](docs/review.png)](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/review.html#pairs)
 
+The [repeatability study](RELIABILITY.md) applies this study's six-turn transfer detector to 16 telecom conditions. It reuses 912 of these runs and adds 6,384.
+
 ## 1. Source and sampling
 
 Sierra Research released [τ²-bench](https://arxiv.org/abs/2506.07982) to study conversations in which agents and simulated users can act on their environment. We use the [June 10, 2025 baseline result files](https://github.com/sierra-research/tau2-bench/tree/37199f36924c8896f5e048360691f8476cd89ba1/data/tau2/results/final). This is a secondary analysis of their model runs. Gatecheck performs no new inference for this study.

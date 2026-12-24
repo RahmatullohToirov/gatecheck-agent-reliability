@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gatecheck · Once or every time?</title>
+<meta name="description" content="Compare 7,296 published telecom simulations. See which tasks gained or lost a perfect four-attempt record when the instructions changed.">
+<meta property="og:image" content="https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/reliability.png">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="reliability.css">
+<script defer src="reliability-data.js"></script>
+<script defer src="reliability.js"></script>
+</head>
+<body>
+<header>
+  <div class="top">
+    <a class="brand" href="index.html"><img src="mark.svg" width="33" height="33" alt="">GATECHECK</a>
+    <nav aria-label="Studies"><a href="index.html">Simulator</a><a href="index.html#timing">Timing</a><a href="review.html">Agent runs</a><a href="reliability.html" aria-current="page">Reliability</a></nav>
+    <a class="external" href="https://github.com/RahmatullohToirov/gatecheck-agent-reliability/blob/main/RELIABILITY.md">Methods ↗</a>
+  </div>
+</header>
+<main>
+  <noscript><a href="https://github.com/RahmatullohToirov/gatecheck-agent-reliability/tree/main/reports/reliability">Read the measurements without JavaScript</a>.</noscript>
+  <div class="eyebrow">τ²-bench / 7,296 telecom runs</div>
+  <h1>Once or <em>every time?</em></h1>
+  <p class="intro">The same 114 tasks, four tries each. What changes when an agent gets a step-by-step workflow?</p>
+  <div class="settings">
+    <label>Agent<select id="agent"><option>o4-mini</option><option>GPT-4.1</option></select></label>
+    <label>Tool control<select id="control"><option value="solo">Agent alone</option><option value="shared">With a user</option></select></label>
+    <label>Solution plan<select id="plan"><option value="none">No plan</option><option value="oracle">Oracle plan</option></select></label>
+    <div id="setting-note"></div>
+  </div>
+  <section class="board" aria-label="Success by policy">
+    <div class="scores">
+      <div class="label-row"><span>Success</span><span>Standard</span><span>Workflow</span><span>Change</span></div>
+      <div id="scoreboard" aria-live="polite"></div>
+      <p class="caption">Change in percentage points with 95% paired task intervals.</p>
+    </div>
+    <div class="tiles">
+      <div class="tile-head"><h2>Four out of four</h2><span>1 square = 1 task</span></div>
+      <div id="grid" role="group" aria-label="Select a task. Use the arrow keys to move between tasks."></div>
+      <div id="legend"></div>
+    </div>
+  </section>
+  <section class="inspection">
+    <div class="readout">
+      <div class="eyebrow">Task inspector</div>
+      <h2 id="task-summary" aria-live="polite"></h2>
+      <p>Choose a square above or use the arrows to inspect each task.</p>
+      <div class="traverse"><button id="prev" aria-label="Previous task">←</button><span id="cursor"></span><button id="next-task" aria-label="Next task">→</button><code id="task-id"></code></div>
+    </div>
+    <div id="sheet"></div>
+  </section>
+  <section class="repeat">
+    <div>
+      <div class="eyebrow">Repeatability</div>
+      <h2>How many attempts?</h2>
+      <p>Choose a subset of the four recorded attempts. The table averages over every possible subset of that size, giving each task equal weight.</p>
+      <label for="k">Attempts per task<select id="k"><option>1</option><option>2</option><option>3</option><option selected>4</option></select></label>
+    </div>
+    <div id="subsets" aria-live="polite"></div>
+  </section>
+  <section class="downloads">
+    <h2>Check the numbers</h2>
+    <p>These are historical simulations from <a href="https://arxiv.org/abs/2506.07982">Sierra Research’s τ²-bench</a>. Success means a reward of one. Four wins cover the recorded trials only. The intervals describe variation across tasks. They cannot predict the next run.</p>
+    <div class="save"><button id="subset">Selected comparison ↓</button><button id="complete">All task outcomes ↓</button><a href="https://github.com/RahmatullohToirov/gatecheck-agent-reliability/tree/main/reports/reliability">Detector scores ↗</a></div>
+    <p class="note">TSV files include a row per task and configuration. Each trial column contains 1 for success or 0 for failure. Keep the <a href="tau-license.txt">MIT notice</a> with the data.</p>
+  </section>
+</main>
+<footer><span>Gatecheck &nbsp; / &nbsp; Repeatability</span><a href="review.html">Compare failure detectors ↗</a></footer>
+</body>
+</html>

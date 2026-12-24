@@ -200,6 +200,62 @@ def check(t, url, width):
     assert not errors, errors
     assert not [u for u in network if not u.startswith("blob:")], network
 
+    network.clear()
+    t.locator("nav a[href='reliability.html']").click()
+    expect(t.locator("#grid button")).to_have_count(114)
+    t.evaluate("document.fonts.ready")
+    if url.startswith("file:"):
+        assert all(u.startswith("file:") for u in network)
+    network.clear()
+    expect(t.locator("#grid button.group0")).to_have_count(5)
+    expect(t.locator("#grid button.group1")).to_have_count(16)
+    expect(t.locator("#scoreboard")).to_contain_text("−9.6")
+    expect(t.locator("#task-summary")).to_have_text("From 4 of 4 to 3 of 4")
+    t.locator("#grid button").first.click()
+    expect(t.locator("#sheet .bit1").last).to_be_visible()
+    expect(t.locator("#sheet tbody tr").last.locator(".bit1")).to_have_count(4)
+    t.locator("#grid button").first.press("ArrowRight")
+    expect(t.locator("#cursor")).to_have_text("2 / 114")
+    t.locator("#prev").click()
+    t.locator("#prev").click()
+    expect(t.locator("#cursor")).to_have_text("114 / 114")
+    t.locator("#next-task").click()
+    expect(t.locator("#cursor")).to_have_text("1 / 114")
+    task = t.locator("#task-id").inner_text()
+    for agent in ("o4-mini", "GPT-4.1"):
+        t.select_option("#agent", agent)
+        for control in ("solo", "shared"):
+            t.select_option("#control", control)
+            for plan in ("none", "oracle"):
+                t.select_option("#plan", plan)
+                expect(t.locator("#task-id")).to_have_text(task)
+                assert t.url.endswith(f"#{agent}/{control}/{plan}/{task}")
+                expect(t.locator("#grid button")).to_have_count(114)
+                fits(t)
+    expect(t.locator("#grid button.group0")).to_have_count(6)
+    expect(t.locator("#grid button.group1")).to_have_count(28)
+    t.select_option("#k", "1")
+    expect(t.locator("#subsets td")).to_have_text(["72.8%", "72.8%", "56.6%", "56.6%"])
+    with t.expect_download() as download:
+        t.locator("#complete").click()
+    source = ROOT / "reports/reliability/tasks.tsv"
+    assert download.value.path().read_bytes() == source.read_bytes()
+    with t.expect_download() as download:
+        t.locator("#subset").click()
+    rows = download.value.path().read_text().splitlines()
+    assert len(rows) == 229
+    assert rows[1:] == [
+        line
+        for line in source.read_text().splitlines()
+        if line.startswith("GPT-4.1\tshared\toracle\t")
+    ]
+    assert not [u for u in network if not u.startswith("blob:")], network
+    t.reload()
+    expect(t.locator("#task-id")).to_have_text(task)
+    expect(t.locator("#plan")).to_have_value("oracle")
+    fits(t)
+    assert not errors, errors
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)

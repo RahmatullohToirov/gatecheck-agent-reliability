@@ -2,7 +2,7 @@
 
 **118,784 controlled simulator traces · 1,536 requests · 3,072 airports · 8,192 model choices**
 
-A separate [external study](#external-agent-runs) adds 4,448 published agent runs. The external rewards and controlled booking labels have different meanings. Report results separately.
+Two analyses cover **10,832 distinct published agent simulations**. The [failure detection study](#external-agent-runs) uses 4,448 runs. The [repeatability study](#repeated-telecom-tasks) adds 6,384 and reuses 912 of the first study's runs. The external rewards and controlled booking labels have different meanings. Report results separately.
 
 The [pilot](#pilot-files) and [timing extension](#timing-extension) have separate catalogs and evaluation protocols. The original training split belongs to the pilot. The timing study is entirely held out.
 
@@ -114,6 +114,22 @@ cmp data/timing/requests.jsonl reproduced/timing/requests.jsonl
 | `failed` | True if the historical upstream reward was zero |
 
 The full-log analysis uses all runs. The fixed-window comparison includes only the 4,398 runs reaching six assistant turns. Restrict models to the relevant prefix of `turns`. Use [the domain export](../EXTERNAL.md#4-reproduce-or-submit-a-detector) for training and evaluation. Cite [the original paper](https://arxiv.org/abs/2506.07982) and retain [Sierra Research's MIT notice](tau/LICENSE) with redistributed copies.
+
+## Repeated telecom tasks
+
+[Download the complete panel](https://github.com/RahmatullohToirov/gatecheck-agent-reliability/releases/download/v0.4.0/gatecheck-reliability.zip) · [Task explorer](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/reliability.html) · [Protocol and replication](../RELIABILITY.md)
+
+The [additional projection](coordination/runs.jsonl) covers all 14 remaining telecom experiment files for GPT-4.1 and o4-mini in the [pinned release](https://github.com/sierra-research/tau2-bench/tree/37199f36924c8896f5e048360691f8476cd89ba1/data/tau2/results/final). The [manifest](coordination/sources.json) records file sizes, SHA-256 checksums, Git object IDs and evaluator revisions. The [MIT notice](coordination/LICENSE) applies to the projection and the derived exports.
+
+Use `python3.11 -m gatecheck.coordination --export` to write `reproduced/coordination/panel.jsonl` from both projections offline. The [checksum](coordination/SHA256SUMS.txt) covers the combined file. There are 7,296 runs over 114 identical tasks, 16 conditions and four trials. Each run follows the external schema above with three additional fields.
+
+| Field | Values |
+|---|---|
+| `control` | `shared` with a simulated user, or `solo` with ticket and full tool access |
+| `plan` | `none` or `oracle` for a supplied tool sequence |
+| `policy` | `standard` or `workflow` for more specific instructions |
+
+Each task digest repeats across conditions. Use all three fields together with agent, task and trial to identify a run. The 912 reused rows have shared control, no plan and the standard policy. Exclude those before adding counts to the first study. Never split repeated tasks across training and evaluation. No model responses or tool arguments are included.
 
 ## Reuse
 
