@@ -4,16 +4,17 @@
 
 Gatecheck is an offline benchmark for detecting failed actions and measuring how reliably agents recover. It combines a booking simulator with an independent analysis of published customer service simulations. Every interactive view runs locally after download.
 
-[Open the lab](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/) · [Run the experiments](#reproduce-the-study) · [Data card](data/README.md) · [Download v0.4.0](https://github.com/RahmatullohToirov/gatecheck-agent-reliability/releases/tag/v0.4.0) · [O‘zbekcha](README.uz.md)
+[Open the lab](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/) · [Run the experiments](#reproduce-the-study) · [Data card](data/README.md) · [Download v0.5.0](https://github.com/RahmatullohToirov/gatecheck-agent-reliability/releases/tag/v0.5.0) · [O‘zbekcha](README.uz.md)
 
 | Research question | Evidence | Explore | Methods |
 |---|---:|---|---|
 | Can success rates hide inconsistent behavior? | 7,296 telecom runs | [Compare four attempts](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/reliability.html) | [Repeatability](RELIABILITY.md) |
 | Can a detector prioritize failures for review? | 4,448 agent runs | [Set a review budget](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/review.html#budget) | [Failure detection](EXTERNAL.md) |
 | Did a timed-out booking actually commit? | 20,480 traces | [Replay both outcomes](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/) | [Pilot](METHODS.md) |
+| Can a duplicate appear after a successful retry? | 7,242 traces | [Advance one event](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/races.html#ABBBAA/4) | [Concurrency](RACES.md) |
 | What if records arrive late or keys expire? | 98,304 traces | [Move the clock](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/#timing/TC0001/0/after/timed) | [Timing](TIMING.md) |
 
-The first two studies share 912 runs, giving **10,832 distinct [τ²-bench](https://arxiv.org/abs/2506.07982) simulations**. The two controlled experiments cover **118,784 synthetic traces** and **8,192 recorded model decisions**. Each study has its own definition of success.
+The first two studies share 912 runs, giving **10,832 distinct [τ²-bench](https://arxiv.org/abs/2506.07982) simulations**. The three controlled experiments cover **126,026 synthetic traces**. The pilot and timing studies include **8,192 recorded model decisions**. Each study has its own definition of success.
 
 ## More wins, fewer perfect records
 
@@ -30,6 +31,10 @@ An agent books a flight from Tashkent to Istanbul. The tool times out. The agent
 [![Gatecheck replay. The same timeout and retry produce one valid booking on the left and a duplicate on the right.](docs/replay.png)](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/#replay/GC0001/fresh/0/open)
 
 [Hide the booking records](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/#replay/GC0001/fresh/0/blind) and try to distinguish the outcomes. Then select **Follow the tool contract**. On this service, checking for an existing reservation resolves the ambiguity. On the next service, the agent has to reuse the original request key.
+
+### What if the timed-out worker is still running?
+
+[Open a retry at the first OK](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/races.html#ABBBAA/4) and select **Next**. A late write turns one booking into two under both the ledger lookup and result cache designs. The atomic key check prevents it. The [exhaustive comparison](reports/races/README.md) covers 2,414 event orders under three service designs. In 264 of 1,680 schedules with three workers finishing normally, the lookup design had a single booking at the first OK and duplicates at the end. These are counts of possible schedules.
 
 ## Does a tool error flag catch failed tasks?
 
@@ -153,6 +158,7 @@ git clone https://github.com/RahmatullohToirov/gatecheck-agent-reliability.git
 cd gatecheck-agent-reliability
 python3.11 -m unittest discover -s tests
 python3.11 -m gatecheck.simulator
+python3.11 -m gatecheck.races
 python3.11 -m gatecheck.report
 diff -rq data/traces reproduced/traces
 diff -rq reports reproduced/reports
@@ -160,9 +166,11 @@ cmp docs/data.js reproduced/data.js
 cmp docs/timing-data.js reproduced/timing-data.js
 cmp docs/review-data.js reproduced/review-data.js
 cmp docs/reliability-data.js reproduced/reliability-data.js
+cmp docs/races-data.js reproduced/races-data.js
+cmp data/races/traces.jsonl reproduced/data/races/traces.jsonl
 ```
 
-The last six commands are silent when files match. For the 7,296-run telecom panel, run `python3.11 -m gatecheck.coordination --export`. The [worked example](RELIABILITY.md#reproduce-and-inspect) checks the headline finding from individual records.
+The last eight commands are silent when files match. For the 7,296-run telecom panel, run `python3.11 -m gatecheck.coordination --export`. The [worked example](RELIABILITY.md#reproduce-and-inspect) checks the headline finding from individual records.
 
 The [timing instructions](TIMING.md#4-reproduction) cover generating and scoring the additional 98,304 traces. Open [docs/index.html](docs/index.html) locally to use the replay offline. The [data card](data/README.md) covers rebuilding the airport snapshot. The [inference guide](METHODS.md#reproduce-the-model-runs) covers downloading verified model files, collecting fresh logits and auditing prefix reuse.
 
@@ -184,7 +192,7 @@ The scorer applies each prediction to all matching traces. It checks for missing
 
 ## Scope and next experiments
 
-The pilot and timing studies test controlled state changes and a single recovery decision. The trace scripts are synthetic. The models rank English options, and the contracts are unusually explicit. Airport diversity does not measure generalization to unfamiliar failures. Useful next experiments include paraphrasing each guarantee in isolation, varying the answer set, and modeling delayed commits or concurrent reservations. See [limitations and related work](METHODS.md#research-context-and-limits).
+The pilot and timing studies test controlled state changes and a single recovery decision. The trace scripts are synthetic. The models rank English options, and the contracts are unusually explicit. Airport diversity does not measure generalization to unfamiliar failures. Useful next experiments include paraphrasing each guarantee in isolation, varying the answer set, and testing cancellation when an earlier commit is still pending. See [limitations and related work](METHODS.md#research-context-and-limits).
 
 [Contribute](CONTRIBUTING.md) · [Cite Gatecheck](CITATION.cff) · [MIT license](LICENSE) · [Download a release](https://github.com/RahmatullohToirov/gatecheck-agent-reliability/releases)
 

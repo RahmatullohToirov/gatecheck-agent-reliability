@@ -28,6 +28,7 @@ jobs:
         run: |
           python -m gatecheck.simulator
           diff -ru data/traces reproduced/traces
+          python -m gatecheck.races
           python -m gatecheck.report
           diff -ru reports reproduced/reports
           cmp docs/data.js reproduced/data.js
@@ -44,6 +45,8 @@ jobs:
           python -m gatecheck.challenge score reproduced/predictions.jsonl
       - name: Verify timing traces, observation export and scores
         run: |
+          cmp data/races/traces.jsonl reproduced/data/races/traces.jsonl
+          cmp docs/races-data.js reproduced/races-data.js
           python -m gatecheck.clockwork
           python -m gatecheck.challenge --timing export
           python -m gatecheck.challenge --timing predict reproduced/timing/observations.jsonl

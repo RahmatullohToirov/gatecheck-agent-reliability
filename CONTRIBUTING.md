@@ -9,6 +9,9 @@ Use Python 3.11 or newer from the project root. The core suite runs offline.
 ```bash
 python3.11 -m unittest discover -s tests -v
 python3.11 -m gatecheck.simulator
+python3.11 -m gatecheck.races
+cmp data/races/traces.jsonl reproduced/data/races/traces.jsonl
+cmp docs/races-data.js reproduced/races-data.js
 python3.11 -m gatecheck.report
 diff -rq data/traces reproduced/traces
 diff -rq reports reproduced/reports

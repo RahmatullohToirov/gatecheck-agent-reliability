@@ -134,3 +134,18 @@ Each task digest repeats across conditions. Use all three fields together with a
 ## Reuse
 
 Original simulator code, synthetic records and evaluation artifacts are available under the [MIT license](../LICENSE). The underlying airport facts remain public domain. Retain source attribution and distinguish these simulations from observed operational incidents. Please cite [the release](../CITATION.cff) and specify the split, allowed inputs and model run.
+
+## Concurrent retry traces
+
+[traces.jsonl](races/traces.jsonl) contains 7,242 executions of one logical booking across 2,414 schedules and three designs. [The protocol](../RACES.md) defines the worker states, stopping points and count audit. These executions are a separate collection from the airport studies. Each line is uniquely identified by `(order, service)`.
+
+| Field | Use |
+|---|---|
+| `visible` | Client observations. The original request timed out. The list `ok` gives the order of successful retry replies |
+| `first_count` | Additional ledger access at the first successful reply. Report separately if used |
+| `service` | Known service guarantee, if disclosed to the detector |
+| `order`, `stop` | Evaluator-only worker interleaving and stopping point for the original request |
+| `events` | Evaluator-only triples of worker, action and post-event ledger count |
+| `writers`, `failed` | Actual writers in commit order and whether the final count differs from one |
+
+Use `python3.11 -m gatecheck.races` to rebuild the full sweep. For a log-only detector exclude all evaluator information and the count audit. This exhaustive design is for checking invariants and finding counterexamples. Its row counts do not represent independent production requests.

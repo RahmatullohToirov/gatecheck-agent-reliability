@@ -165,6 +165,7 @@
     <div class="clock-tools"><h2 id="reading"></h2><button id="boundary-button">Jump to boundary →</button></div>
     <div class="service-detail" aria-live="polite" id="service-detail"></div>
     <div class="tools clock-download"><span>192 traces per route across both services and both sets of guarantees</span><div><button class="plain" id="clock-download">Route JSONL ↓</button> <button class="plain" id="clock-all">All 98,304 traces (81 MB) ↓</button></div></div>
+    <p class="note">What if the original request is still running? <a href="races.html">Step through concurrent retries →</a></p>
     <h2>When should the agent verify?</h2>
     <p>Across 49,152 time-limited traces, the original monitor accepted 3,072 failed bookings. The selective policy asks for the actual booking count when the old monitor says pass and the timed monitor defers.</p>
     <div id="clock-metrics"></div>

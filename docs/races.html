@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gatecheck · A late duplicate</title>
+<meta name="description" content="Replay 2,414 event orders for a timed-out booking and its retries under three service designs.">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="races.css">
+<script defer src="races-data.js"></script>
+<script defer src="races.js"></script>
+</head>
+<body>
+<header>
+  <div class="top">
+    <a class="brand" href="index.html"><img src="mark.svg" width="33" height="33" alt="">GATECHECK</a>
+    <nav aria-label="Studies"><a href="index.html">Simulator</a><a href="index.html#timing">Timing</a><a href="races.html" aria-current="page">Retries</a><a href="reliability.html">Reliability</a></nav>
+    <a class="external" href="https://github.com/RahmatullohToirov/gatecheck-agent-reliability/blob/main/RACES.md">Methods ↗</a>
+  </div>
+</header>
+<main>
+  <noscript>Open the <a href="https://github.com/RahmatullohToirov/gatecheck-agent-reliability/tree/main/reports/races">results table</a> for a printable report.</noscript>
+  <div class="eyebrow">Concurrency / 7,242 simulated traces</div>
+  <h1>One booking. <em>So far.</em></h1>
+  <p class="intro">Request A timed out, but its worker can still finish. Request B retries the same booking. Step through one event at a time to see whether the first successful reply tells the whole story.</p>
+  <div class="controls">
+    <label>Requests<select id="workers"><option value="2">A + B</option><option value="3">A + B + C</option></select></label>
+    <label>Original worker A<select id="stop"><option value="finished">Finishes normally</option><option value="after_read">Stops after read</option><option value="after_write">Stops after write step</option></select></label>
+    <div class="sequence"><button id="prior" aria-label="Previous order">←</button><div><code id="order"></code><span id="position"></span></div><button id="later" aria-label="Next order">→</button></div>
+  </div>
+  <section class="recorder">
+    <div class="topline"><span>Worker order</span><span id="progress"></span></div>
+    <div id="steps" role="group" aria-label="Select an event"></div>
+    <div class="move"><button id="back">← Back</button><button id="first">First OK</button><button id="advance">Next →</button></div>
+  </section>
+  <div id="cards" aria-live="polite"></div>
+  <p class="note" id="hint"></p>
+  <section class="technical">
+    <h2>Where can a duplicate hide?</h2>
+    <p>Every worker reads, takes a write step, then publishes the result. B and C always finish. A’s response is lost. A crash can also stop its remaining work. The client sees the timeout and each retry’s OK. The booking counts below require a separate audit.</p>
+    <p id="denominator"></p>
+    <table><thead><tr><th>Design</th><th>Final duplicates</th><th>Missed at first OK</th></tr></thead><tbody id="totals"></tbody></table>
+    <p class="note">Counts describe the possible orders in this simulator. They do not estimate the frequency of real scheduling patterns.</p>
+    <div class="save"><button id="single">This order ↓</button><button id="all">All 7,242 traces ↓</button><a href="https://github.com/RahmatullohToirov/gatecheck-agent-reliability/tree/main/reports/races">Full results ↗</a></div>
+  </section>
+</main>
+<footer><span>Gatecheck / Concurrent retries</span><a href="index.html#timing">Timing lab ↗</a></footer>
+</body>
+</html>

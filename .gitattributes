@@ -19,3 +19,6 @@ reports/external/*.tsv linguist-generated=true
 data/coordination/runs.jsonl linguist-generated=true
 docs/reliability-data.js linguist-generated=true
 reports/reliability/*.tsv linguist-generated=true
+docs/races-data.js linguist-generated=true
+data/races/*.jsonl linguist-generated=true
+reports/races/*.tsv linguist-generated=true

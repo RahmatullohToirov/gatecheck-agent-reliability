@@ -152,6 +152,52 @@ def check(t, url, width):
     assert not errors, errors
     assert not [u for u in network if not u.startswith("blob:")], network
     network.clear()
+    t.locator("#timing a[href='races.html']").click()
+    t.evaluate("document.fonts.ready")
+    if url.startswith("file:"):
+        assert all(u.startswith("file:") for u in network)
+    network.clear()
+    expect(t.locator("#progress")).to_have_text("Step 4 / 6")
+    expect(t.locator("#cards h2")).to_have_text(["1 booking"] * 3)
+    t.locator("#advance").click()
+    expect(t.locator("#cards h2")).to_have_text(
+        ["2 bookings", "2 bookings", "1 booking"]
+    )
+    expect(t.locator("#hint")).to_contain_text("B OK")
+    with t.expect_download() as subset_file:
+        t.locator("#single").click()
+    selected = [
+        json.loads(line) for line in subset_file.value.path().read_text().splitlines()
+    ]
+    assert [r["failed"] for r in selected] == [True, True, False]
+    t.locator("#first").click()
+    t.locator("#back").click()
+    expect(t.locator("#progress")).to_have_text("Step 3 / 6")
+    t.locator("#steps button").last.click()
+    expect(t.locator("#advance")).to_be_disabled()
+    t.select_option("#workers", "3")
+    expect(t.locator("#position")).to_have_text("Order 1 / 1680")
+    t.locator("#prior").click()
+    expect(t.locator("#position")).to_have_text("Order 1680 / 1680")
+    t.locator("#later").click()
+    t.select_option("#stop", "after_write")
+    expect(t.locator("#position")).to_have_text("Order 1 / 560")
+    expect(t.locator("#totals")).to_contain_text("540")
+    fits(t)
+    if width == 1360:
+        with t.expect_download() as full_file:
+            t.locator("#all").click()
+        assert (
+            full_file.value.path().read_bytes()
+            == (ROOT / "data/races/traces.jsonl").read_bytes()
+        )
+    assert not [u for u in network if not u.startswith("blob:")], network
+    assert not errors, errors
+    t.reload()
+    expect(t.locator("#stop")).to_have_value("after_write")
+    t.locator("nav a[href='index.html#timing']").click()
+    expect(t.locator("#clock-world")).to_be_visible()
+    network.clear()
     t.locator("nav a[href='review.html']").click()
     expect(t.locator("#position")).to_have_text("1 / 7")
     t.evaluate("document.fonts.ready")

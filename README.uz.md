@@ -8,6 +8,10 @@ Agent Toshkentdan Istanbulga uchish uchun bitta joy band qiladi. Xizmatdan javob
 
 [![Bir xil amallar bir holatda bitta, ikkinchi holatda ikkita buyurtmaga olib keladi](docs/replay.png)](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/#replay/GC0001/fresh/0/open)
 
+## Muvaffaqiyatli javobdan keyin ham ikkinchi buyurtma paydo bo‘lishi mumkinmi?
+
+[Birinchi muvaffaqiyatli javobni oching](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/races.html#ABBBAA/4) va **Next** tugmasini bosing. Dastlabki so‘rov hali bajarilayotgan bo‘lsa, u keyinroq ikkinchi buyurtmani yaratishi mumkin. [Yangi tajribada](RACES.md) amallarning 2 414 xil ketma-ketligi uchta xizmatda tekshirildi. Jami 7 242 ta yangi yozuv olindi. Bu sonlar haqiqiy xizmatdagi xatolar chastotasini ko‘rsatmaydi.
+
 ## Bir marta uddalash va har safar uddalash o‘rtasida qanday farq bor?
 
 [τ²-bench tajribalarida](https://arxiv.org/abs/2506.07982) 114 ta telekommunikatsiya vazifasining har biri 16 xil sharoitda to‘rt martadan sinovdan o‘tkazilgan. Jami 7 296 ta urinish tahlil qilindi. Shundan 6 384 tasi yangi, 912 tasi avvalgi tadqiqotda ham ishlatilgan. Ikkala tadqiqotda takrorlarni chiqarib tashlaganda **10 832 ta urinish** bor.
