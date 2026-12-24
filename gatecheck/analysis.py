@@ -16,7 +16,7 @@ NAMES = {"smol": "SmolLM2 360M Q8", "qwen": "Qwen2.5 0.5B Q8"}
 RECIPE = {"lookup": "check", "keyed": "reuse"}
 
 
-def choices(name, requests, folder=DATA / "models"):
+def choices(name, requests, folder=DATA / "models", *, template=prompt, ordering=order):
     stream = lines(folder / f"{name}.jsonl")
     meta = next(stream)
     ids = meta["letter_ids"]
@@ -41,7 +41,7 @@ def choices(name, requests, folder=DATA / "models"):
         if type(rot) is not int or key not in expected or key in out:
             raise ValueError("Unexpected or repeated request")
         r = expected[key]
-        if row["prompt"] != digest(prompt(r, rot)):
+        if row["prompt"] != digest(template(r, rot)):
             raise ValueError("Changed model input")
         scores = row["logits"]
         top = row["top"]
@@ -59,7 +59,7 @@ def choices(name, requests, folder=DATA / "models"):
             raise ValueError("Vocabulary winner disagrees with logits")
         if scores.count(best) != 1:
             raise ValueError("Candidate tie requires explicit handling")
-        out[key] = (order(rot)[scores.index(best)], top in ids)
+        out[key] = (ordering(rot)[scores.index(best)], top in ids)
     if expected.keys() != out.keys():
         raise ValueError("Incomplete model run")
     return out

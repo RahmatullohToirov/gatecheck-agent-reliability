@@ -1,6 +1,7 @@
 """Exercise local files, a release extraction, or the live Pages URL."""
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -29,12 +30,12 @@ def check(t, url, width):
     expect(t.locator(".status").first).to_contain_text("1 booking")
     expect(t.locator(".status").last).to_contain_text("2 bookings")
     fits(t)
-    t.locator(".switch").click()
+    t.locator("#replay .switch").click()
     expect(t.locator(".status").first).to_contain_text("Deferred")
     expect(t.locator(".status").last).to_contain_text("Deferred")
     logs = t.locator(".timeline").all_text_contents()
     assert logs[0] == logs[1]
-    t.locator(".switch").click()
+    t.locator("#replay .switch").click()
     t.locator("#safe").click()
     expect(t.locator(".status.good")).to_have_count(2)
     expect(t.locator(".timeline").first).to_contain_text("empty")
@@ -107,6 +108,47 @@ def check(t, url, width):
     expect(t.locator("#commit")).to_have_text("100%")
     expect(t.locator("#shift")).to_contain_text("25.0%")
     fits(t)
+    t.locator("#timing-tab").click()
+    expect(t.locator("#clock-route option")).to_have_count(512)
+    expect(t.locator("#limit-tick")).to_have_text("t = 4")
+    expect(t.locator("#clock-lookup button").first).to_have_text("2")
+    expect(t.locator("#clock-keyed button").first).to_have_text("1")
+    expect(t.locator("#service-detail article").first).to_contain_text("With count")
+    t.locator("#boundary-button").click()
+    expect(t.locator("#reading")).to_contain_text("At tick 4")
+    expect(t.locator("#clock-keyed button[aria-pressed=true]")).to_have_text("2")
+    t.locator(".board-foot .switch").click()
+    expect(t.locator(".track .duplicate")).to_have_count(0)
+    expect(t.locator("#boundary-button")).to_be_disabled()
+    t.locator(".board-foot .switch").click()
+    t.select_option("#clock-world", "before")
+    expect(t.locator(".track .duplicate")).to_have_count(0)
+    t.select_option("#clock-route", "TC0512")
+    t.locator("#tick-buttons button").last.click()
+    assert t.url.endswith("timing/TC0512/5/before/timed")
+    expect(t.locator("#clock-metrics tbody tr")).to_have_count(5)
+    expect(t.locator("#clock-policies tbody tr")).to_have_count(4)
+    expect(t.locator("#letter-counts")).to_contain_text("2,048")
+    t.locator("#choice-audit summary").click()
+    expect(t.locator("#choice-route option")).to_have_count(256)
+    expect(t.locator("#clock-decisions tbody tr")).to_have_count(2)
+    t.select_option("#study-task", "pilot")
+    t.select_option("#study-model", "smol")
+    expect(t.locator("#letter-counts")).not_to_contain_text("2,048")
+    expect(t.locator("#choice-route option").first).to_contain_text("GC0001")
+    fits(t)
+    with t.expect_download() as download:
+        t.locator("#clock-download").click()
+    records = download.value.path().read_text().splitlines()
+    assert len(records) == 192 and all(
+        json.loads(x)["route"] == "TC0512" for x in records
+    )
+    if width == 1360:
+        with t.expect_download() as download:
+            t.locator("#clock-all").click()
+        expected = (ROOT / "data/timing/SHA256SUMS.txt").read_text().split()[0]
+        with download.value.path().open("rb") as src:
+            assert hashlib.file_digest(src, "sha256").hexdigest() == expected
     assert not errors, errors
     assert not [u for u in network if not u.startswith("blob:")], network
 

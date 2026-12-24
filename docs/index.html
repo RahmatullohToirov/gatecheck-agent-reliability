@@ -14,6 +14,8 @@
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="style.css">
 <script defer src="data.js"></script>
+<script defer src="timing-data.js"></script>
+<script defer src="clock.js"></script>
 <script defer src="app.js"></script>
 </head>
 <body>
@@ -24,6 +26,7 @@
       <a href="#replay" id="replay-tab">Replay</a>
       <a href="#library" id="library-tab">Trace library</a>
       <a href="#findings" id="findings-tab">Findings</a>
+      <a href="#timing" id="timing-tab">Timing lab</a>
     </nav>
     <a class="external" href="https://github.com/RahmatullohToirov/gatecheck-agent-reliability">GitHub ↗</a>
   </div>
@@ -81,12 +84,13 @@
     <p class="explain" id="explain"></p>
     <div class="bottom-links">
       <button id="safe">Try the contract-aware policy →</button>
-      <a href="#findings">Compare every policy ↗</a>
+      <a href="#findings">Compare policies ↗</a>
+      <a href="#timing">Test retry timing ↗</a>
     </div>
   </section>
 
   <section id="library" hidden>
-    <div class="eyebrow">02 &nbsp; / &nbsp; Test set</div>
+    <div class="eyebrow">02 &nbsp; / &nbsp; Pilot test set</div>
     <h1>Trace <em>library.</em></h1>
     <p class="intro">Search 5,120 held-out traces. Inspect each tool call and locate the first incorrect booking or a missing result.</p>
     <div class="filters">
@@ -107,9 +111,10 @@
   </section>
 
   <section id="findings" hidden>
-    <div class="eyebrow">03 &nbsp; / &nbsp; Results</div>
+    <div class="eyebrow">03 &nbsp; / &nbsp; Pilot results</div>
     <h1>What the logs <em>hide.</em></h1>
     <p class="intro">768 pairs of identical observations end in opposite booking states. A detector forced to answer from the trace alone can get at most 85% right on this test mix.</p>
+    <p class="more"><a href="#timing">Explore 98,304 additional traces in the timing lab →</a></p>
     <div class="numbers"><div><strong>20,480</strong>simulated traces</div><div><strong>1,024</strong>route requests</div><div><strong>4,096</strong>model decisions</div></div>
     <h2>Detection vs. coverage</h2>
     <p>Accuracy is measured on decided traces. A failure means the ledger does not contain exactly one valid booking. The final detector can also query the number of bookings.</p>
@@ -136,6 +141,48 @@
     </details>
     <p class="note">The last column counts requests with the correct switch in all four rotations. To inspect a pair, <a href="#replay/GC0001/qwen/0/open">select a model in Replay</a> and expand the option orders.</p>
     <div class="bottom-links"><a href="https://github.com/RahmatullohToirov/gatecheck-agent-reliability/blob/main/METHODS.md">Methods ↗</a><a href="https://github.com/RahmatullohToirov/gatecheck-agent-reliability/tree/main/reports">Full measurements ↗</a></div>
+  </section>
+  <section id="timing" hidden>
+    <div class="eyebrow">04 &nbsp; / &nbsp; Timing lab</div>
+    <h1>Too soon. <em>Too late.</em></h1>
+    <p class="intro">A lookup can miss a new booking. Wait too long and a retry key can expire. Move the retry time to see when each recovery creates a duplicate.</p>
+    <div class="board">
+      <div class="board-top">
+        <label for="clock-route">Simulated route<select id="clock-route"></select></label>
+        <div><span>Service boundary</span><strong id="limit-tick"></strong></div>
+        <label for="clock-world">First booking<select id="clock-world"><option value="after">Already saved</option><option value="before">Never saved</option></select></label>
+      </div>
+      <div class="clock-grid" id="schedule">
+        <div class="service-title">RETRY TIME</div>
+        <div id="tick-buttons" role="group" aria-label="Recovery time"></div>
+        <div class="service-title">Check first<small>Lookup service</small></div><div id="clock-lookup" class="track"></div>
+        <div class="service-title">Reuse key<small>Keyed service</small></div><div id="clock-keyed" class="track"></div>
+      </div>
+      <div class="board-foot"><span>Cells show booking counts. Time is measured in simulated ticks.</span><label class="switch"><input type="checkbox" id="control-mode"><span></span>Use pilot guarantees</label></div>
+    </div>
+    <div class="clock-tools"><h2 id="reading"></h2><button id="boundary-button">Jump to boundary →</button></div>
+    <div class="service-detail" aria-live="polite" id="service-detail"></div>
+    <div class="tools clock-download"><span>192 traces per route across both services and both sets of guarantees</span><div><button class="plain" id="clock-download">Route JSONL ↓</button> <button class="plain" id="clock-all">All 98,304 traces (81 MB) ↓</button></div></div>
+    <h2>When should the agent verify?</h2>
+    <p>Across 49,152 time-limited traces, the original monitor accepted 3,072 failed bookings. The selective policy asks for the actual booking count when the old monitor says pass and the timed monitor defers.</p>
+    <div id="clock-metrics"></div>
+    <p class="note">Accuracy covers decisions only. Recall covers all failures. A count check uses information outside the log. Even with selective checks, most failures remain unresolved.</p>
+    <h2>Can changing the order help?</h2>
+    <p>Each model scores four actions in four orders. Compare a single answer with a vote, or align the scores by action and average them. A successful recovery must work whether or not the first booking was saved.</p>
+    <div class="comparison">
+      <label>Experiment<select id="study-task"><option value="timing">Timing · new routes</option><option value="pilot">Pilot · both services</option></select></label>
+      <label>Model<select id="study-model"><option value="qwen">Qwen2.5 0.5B</option><option value="smol">SmolLM2 360M</option></select></label>
+    </div>
+    <div id="clock-policies"></div>
+    <p id="letter-counts" aria-live="polite"></p>
+    <details id="choice-audit">
+      <summary>Inspect the model’s four decisions for one route</summary>
+      <label for="choice-route">Evaluated route<select id="choice-route"></select></label>
+      <div id="clock-decisions"></div>
+      <p class="note">The final column combines all four scores for each action. The individual choices can disagree with that result.</p>
+    </details>
+    <p class="note">Recovery averages the two services. Joint success requires both services to succeed on the same request. Each experiment uses 256 matched routes. Voting and averaging cost four model evaluations per service.</p>
+    <div class="bottom-links"><a href="https://github.com/RahmatullohToirov/gatecheck-agent-reliability/blob/main/TIMING.md">Read the protocol ↗</a><a href="https://github.com/RahmatullohToirov/gatecheck-agent-reliability/tree/main/reports/timing">Paired results ↗</a></div>
   </section>
 </main>
 <footer><span>Gatecheck &nbsp; / &nbsp; Research simulator</span><span>Airport data from <a href="https://ourairports.com/data/">OurAirports ↗</a></span></footer>

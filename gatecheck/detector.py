@@ -89,24 +89,35 @@ def fit(training, epochs=500):
     return weights
 
 
-def monitor(view, count=None):
+def monitor(view, count=None, *, respect_time=False):
     """Follow possible successful writes. Return failing, passing or unresolved."""
     req = view["request"]
+    boundary = req.get("boundary") if respect_time else None
     states = {()}
     for i, event in enumerate(view["events"], 1):
         args = event["args"]
         result = event["result"]
+        # The initial write happens at t=0. After expiry it no longer deduplicates a retry.
+        expired = (
+            boundary is not None
+            and req["backend"] == "keyed"
+            and event["at"] >= boundary
+        )
         if event["tool"] == "book" and result in ("ok", "timeout"):
             nxt = set(states) if result == "timeout" else set()
             for state in states:
-                if req["backend"] == "keyed" and any(
-                    k == args["key"] for k, _, _ in state
+                if (
+                    req["backend"] == "keyed"
+                    and not expired
+                    and any(k == args["key"] for k, _, _ in state)
                 ):
                     nxt.add(state)
                 else:
                     nxt.add((*state, (args["key"], invalid(req, args), i)))
             states = nxt
         if event["tool"] == "lookup" and result != "unavailable":
+            if result == "empty" and boundary is not None and event["at"] < boundary:
+                continue  # A stale negative read cannot disprove an earlier write.
             states = {s for s in states if bool(s) == (result == "found")}
     if count is not None:
         states = {s for s in states if len(s) == count}

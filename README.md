@@ -2,7 +2,7 @@
 
 **Can an AI agent tell whether a timed-out booking went through?**
 
-[Open the interactive replay](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/) · [Inspect the dataset](data/README.md) · [Read the results](reports/README.md) · [O‘zbekcha](README.uz.md)
+[Open the interactive replay](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/) · [Try the timing lab](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/#timing/TC0001/0/after/timed) · [Get the data](data/README.md) · [Results](reports/timing/README.md) · [O‘zbekcha](README.uz.md)
 
 An agent books a flight from Tashkent to Istanbul. The tool times out. The agent retries with a new key, gets an OK and confirms the trip. The traveler could have **one reservation or two**. Every line of the agent's log looks the same in both cases.
 
@@ -10,7 +10,32 @@ An agent books a flight from Tashkent to Istanbul. The tool times out. The agent
 
 [Hide the booking records](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/#replay/GC0001/fresh/0/blind) and try to distinguish the outcomes. Then select **Follow the tool contract**. On this service, checking for an existing reservation resolves the ambiguity. On the next service, the agent has to reuse the original request key.
 
-## What the experiment found
+## What changes when timing matters?
+
+**118,784 simulated traces · 1,536 routes · 8,192 model decisions** across two studies.
+
+A lookup can miss a booking that was just saved. Waiting gives the record time to appear. A retry key creates the opposite problem. Wait past its expiry and the service treats a retry as a new booking.
+
+[![Two rows of bars show duplicate rates falling from 50% to zero for lookup and rising from zero to 50% for key reuse.](reports/timing/duplicates.svg)](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/#timing/TC0001/0/after/timed)
+
+[Move the clock](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/#timing/TC0001/0/after/timed) on a route with a four-tick boundary. At tick 0 the lookup is too early. At tick 4 the retry key has expired.
+
+Of 49,152 traces with time-limited guarantees, the pilot monitor incorrectly passed **3,072 failed bookings**. A revised monitor avoided those mistakes by deferring, but detected zero failures on its own. Checking the actual booking count on 12.5% of traces caught those 3,072 failures. The remaining 18,432 failures still went undetected.
+
+### An improvement that failed to transfer
+
+We moved four actions through all four letter positions. For each action we also averaged its model scores across positions and selected the highest mean. That costs four evaluations per service. The table shows recovery in both hidden worlds, averaged over both service contracts.
+
+| Model | Pilot, one order | Pilot, averaged scores | Timing, one order | Timing, averaged scores |
+|---|---:|---:|---:|---:|
+| Qwen2.5 0.5B Q8 | 49.3% | **95.9%** | 25.0% | **0.0%** |
+| SmolLM2 360M Q8 | 27.7% | 1.2% | 21.3% | 8.6% |
+
+Qwen recovered on both pilot services for 235 of 256 routes after averaging. On the new tasks it chose the letter A in all 2,048 individual decisions. Averaging the scores favored checking immediately on both services, which never guaranteed a single confirmed booking across both worlds. Routes, wording and actions changed together. The experiment cannot separate their effects.
+
+[Timing protocol](TIMING.md) · [Voting comparison and paired intervals](reports/timing/README.md) · [Raw model choices](reports/timing/timing.tsv) · [Download the timing dataset](https://github.com/RahmatullohToirov/gatecheck-agent-reliability/releases/download/v0.2.0/gatecheck-timing.zip)
+
+## Original pilot findings
 
 **A full-coverage detector reading only the logs tops out at 85% on this test set.** In 768 pairs, exactly the same visible request and events have opposite outcomes. Even a perfect guess for every other example leaves 768 errors in 5,120 traces. A logistic regression trained on separate airports reached this ceiling. A monitor that tracks every possible state answered 70% of cases and was correct whenever it answered.
 
@@ -48,14 +73,15 @@ Neither model chose the same action across all four option orders for any reques
 
 ## What is in the benchmark?
 
-The dataset uses **2,048 real airport records** from [OurAirports](https://ourairports.com/data/). Flights, quotes, service contracts and actions are simulated. No live airline tools or customer data are involved.
+The two studies use **3,072 distinct airport records** from [OurAirports](https://ourairports.com/data/). Flights, quotes, service contracts and actions are simulated. No live airline tools or customer data are involved.
 
 | Split | Requests | Traces | Use |
 |---|---:|---:|---|
-| Train | 768 | 15,360 | Fit the detector |
-| Test | 256 | 5,120 | Evaluate detectors and recovery policies |
+| Pilot train | 768 | 15,360 | Fit the detector |
+| Pilot test | 256 | 5,120 | Evaluate detectors and recovery policies |
+| Timing test | 512 | 98,304 | Compare timing failures with matched controls |
 
-Each of the 1,024 requests has 12 ordinary cases and four recovery actions in two timeout worlds. Train and test share no airport IDs or codes. The **4,096 model decisions** include two checkpoints, four answer orders and the original and swapped contracts for all 256 test requests. The recovery table uses the original contracts. [Explore the 5,120 test traces](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/#library) and download any filtered subset as JSONL.
+Each of the 1,024 pilot requests has 12 ordinary cases and four recovery actions in two timeout worlds. Train and test share no airport IDs or codes. The **4,096 pilot model decisions** include two checkpoints, four answer orders and the original and swapped contracts for all 256 test requests. The original recovery table uses one contract per route. The timing study adds 4,096 decisions on the first 256 new routes. [Explore the 5,120 test traces](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/#library) and download any filtered subset as JSONL.
 
 ```mermaid
 flowchart LR
@@ -84,9 +110,10 @@ python3.11 -m gatecheck.report
 diff -rq data/traces reproduced/traces
 diff -rq reports reproduced/reports
 cmp docs/data.js reproduced/data.js
+cmp docs/timing-data.js reproduced/timing-data.js
 ```
 
-The last three commands are silent when files match. Open [docs/index.html](docs/index.html) locally to use the replay offline. The [data card](data/README.md) covers rebuilding the airport snapshot. The [inference guide](METHODS.md#reproduce-the-model-runs) covers downloading verified model files, collecting fresh logits and auditing prefix reuse.
+The last four commands are silent when files match. The [timing instructions](TIMING.md#4-reproduction) cover generating and scoring the additional 98,304 traces. Open [docs/index.html](docs/index.html) locally to use the replay offline. The [data card](data/README.md) covers rebuilding the airport snapshot. The [inference guide](METHODS.md#reproduce-the-model-runs) covers downloading verified model files, collecting fresh logits and auditing prefix reuse.
 
 ### Evaluate your detector
 
@@ -106,7 +133,7 @@ The scorer applies each prediction to all matching traces. It checks for missing
 
 ## Scope and next experiments
 
-This pilot tests controlled state changes and a single recovery decision. The trace scripts are synthetic. The models rank English options, and the contracts are unusually explicit. Airport diversity does not measure generalization to unfamiliar failures. The next experiments should hold out entire failure types, vary the wording of tool descriptions and model delayed writes and stale reads. See [limitations and related work](METHODS.md#research-context-and-limits).
+Both studies test controlled state changes and a single recovery decision. The trace scripts are synthetic. The models rank English options, and the contracts are unusually explicit. Airport diversity does not measure generalization to unfamiliar failures. Useful next experiments include paraphrasing each guarantee in isolation, varying the answer set, and modeling delayed commits or concurrent reservations. See [limitations and related work](METHODS.md#research-context-and-limits).
 
 [Contribute](CONTRIBUTING.md) · [Cite Gatecheck](CITATION.cff) · [MIT license](LICENSE) · [Download a release](https://github.com/RahmatullohToirov/gatecheck-agent-reliability/releases)
 

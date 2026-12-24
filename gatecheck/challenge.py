@@ -15,7 +15,11 @@ def fingerprint(view):
     return digest(json.dumps(view, sort_keys=True, separators=(",", ":")))
 
 
-def samples():
+def samples(timing=False):
+    if timing:
+        from .clockwork import traces
+
+        return traces()
     return verified([r for r in routes() if r["split"] == "test"], "test")
 
 
@@ -32,7 +36,7 @@ def baseline(observations):
     for row in observations:
         if fingerprint(row["visible"]) != row["id"]:
             raise ValueError("Input was modified")
-        verdict, step = monitor(row["visible"])
+        verdict, step = monitor(row["visible"], respect_time=True)
         yield {"id": row["id"], "prediction": verdict, "step": step}
 
 
@@ -85,28 +89,33 @@ def score(examples, predictions):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--timing",
+        action="store_true",
+        help="Use the timing suite and its own output directory",
+    )
     actions = parser.add_subparsers(dest="action", required=True)
     export = actions.add_parser(
         "export", help="Remove evaluator-only information and collapse duplicates"
     )
-    export.add_argument(
-        "--output", type=Path, default=ROOT / "reproduced/observations.jsonl"
-    )
+    export.add_argument("--output", type=Path)
     predict = actions.add_parser("predict", help="Apply the reference trace monitor")
     predict.add_argument("input", type=Path)
-    predict.add_argument(
-        "--output", type=Path, default=ROOT / "reproduced/predictions.jsonl"
-    )
+    predict.add_argument("--output", type=Path)
     evaluate = actions.add_parser(
         "score", help="Evaluate one prediction per observation"
     )
     evaluate.add_argument("input", type=Path)
     args = parser.parse_args()
+    folder = ROOT / "reproduced"
+    if args.timing:
+        folder = folder / "timing"
     if args.action == "export":
-        dump(blind(samples()), args.output)
+        dump(blind(samples(args.timing)), args.output or folder / "observations.jsonl")
     elif args.action == "predict":
+        args.output = args.output or folder / "predictions.jsonl"
         if args.input.resolve() == args.output.resolve():
             parser.error("Use a different output path")
         dump(baseline(lines(args.input)), args.output)
     else:
-        print(json.dumps(score(samples(), lines(args.input)), indent=2))
+        print(json.dumps(score(samples(args.timing), lines(args.input)), indent=2))

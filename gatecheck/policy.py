@@ -83,7 +83,7 @@ def swap_contract(request):
     return dict(request, backend=other[request["backend"]])
 
 
-def run(name, weights, swap=False):
+def run(name, weights, swap=False, *, items=None, template=prompt):
     from llama_cpp import Llama
     from contextlib import closing
     import numpy as np
@@ -116,11 +116,12 @@ def run(name, weights, swap=False):
             threads=THREADS,
             gpu_layers=0,
         )
-        items = [r for r in routes() if r["split"] == "test"]
+        if items is None:
+            items = [r for r in routes() if r["split"] == "test"]
         for n, r in enumerate(items, 1):
             if swap:
                 r = swap_contract(r)
-            texts = [prompt(r, i) for i in range(4)]
+            texts = [template(r, i) for i in range(4)]
             enc = [
                 model.tokenize(t.encode(), add_bos=False, special=True) for t in texts
             ]

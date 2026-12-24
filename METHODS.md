@@ -1,4 +1,6 @@
-# Experimental protocol
+# Pilot experimental protocol
+
+This page describes the frozen v0.1.0 pilot. The [timing extension](TIMING.md) evaluates stale reads, expiring keys and pooling decisions across rotations on additional requests.
 
 Gatecheck separates two questions. Can a detector reconstruct the final state from a completed log? Can a policy choose a recovery that works in either hidden state? Different information is available at each decision point.
 

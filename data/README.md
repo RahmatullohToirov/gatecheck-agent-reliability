@@ -1,10 +1,12 @@
 # Gatecheck data card
 
-**20,480 simulator traces · 1,024 requests · 2,048 airports · 4,096 model choices**
+**118,784 simulator traces · 1,536 requests · 3,072 airports · 8,192 model choices**
+
+The [pilot](#pilot-files) and [timing extension](#timing-extension) have separate catalogs and evaluation protocols. The original training split belongs to the pilot. The timing study is entirely held out.
 
 Gatecheck tests how well a detector can identify an incorrect booking and how an agent responds to an uncertain write. It contains no passenger data. The airport metadata is real. All routes, dates, amounts, service guarantees, booking records and tool interactions are synthetic. A pair of endpoints implies no scheduled flight.
 
-## Files
+## Pilot files
 
 | File | Rows | Contents |
 |---|---:|---|
@@ -67,6 +69,31 @@ print(a["goal"], b["goal"])  # success and a duplicate at event 3
 ### Model outputs
 
 Each file begins with checkpoint hash, letter token IDs, vocabulary size, runtime, architecture and inference settings. Subsequent rows contain `route`, zero-based `rotation`, the prompt SHA-256, token count, four raw logits in A–D order and the top vocabulary token ID. For `swapped/`, invert the request's backend before rebuilding the prompt. No weights are distributed. See the [inference protocol](../METHODS.md#model-experiment).
+
+## Timing extension
+
+The extension takes the next 1,024 eligible airports in the same snapshot and hash order. No airport code or ID overlaps the pilot. The full collection spans 229 country or territory codes. The 512 new routes are labeled TC0001–TC0512. All are test requests. The first 256 have model outputs for both services.
+
+| File | Records | Contents |
+|---|---:|---|
+| [timing/airports.csv](timing/airports.csv) | 1,024 | Additional airports |
+| [timing/requests.jsonl](timing/requests.jsonl) | 512 | Route constraints and timing boundary |
+| [timing/models/lookup](timing/models/lookup) | 2,048 | Two models under bounded lookup lag |
+| [timing/models/keyed](timing/models/keyed) | 2,048 | Same prompts with the expiring key guarantee |
+| `traces.jsonl` | 98,304 | Timing traces with ground truth, generated or downloaded |
+| `observations.jsonl` | 53,757 | Timing detector inputs, one per unique observation |
+
+[Download the timing archive](https://github.com/RahmatullohToirov/gatecheck-agent-reliability/releases/download/v0.2.0/gatecheck-timing.zip) or [export traces from the browser](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/#timing). The full JSONL is about 81 MB. Regenerate both exports using [the timing protocol](../TIMING.md#4-reproduction) and check the [SHA-256 manifest](timing/SHA256SUMS.txt).
+
+The boundary is one plus the first 12 hexadecimal digits of SHA-256 of `timing/{origin}/{destination}`, interpreted as an integer modulo five. A visible lookup boundary is the first exact tick. A visible keyed boundary is the first expired tick. Controls use zero for immediate consistency or null for keys that never expire. The timed events include an integer `at` tick. The outer `mode` and `tick` fields are evaluation metadata. The request's backend and boundary and the event clocks are visible. A row is identified by route, service, mode, time, action and world.
+
+To regenerate the two catalogs from the same pinned source, first run the pilot catalog download above, then run the following.
+
+```bash
+python3.11 -m gatecheck.timing catalog
+cmp data/timing/airports.csv reproduced/timing/airports.csv
+cmp data/timing/requests.jsonl reproduced/timing/requests.jsonl
+```
 
 ## Reuse
 

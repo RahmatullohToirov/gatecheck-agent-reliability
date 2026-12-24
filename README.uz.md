@@ -8,7 +8,15 @@ Agent Toshkentdan Istanbulga uchish uchun bitta joy band qiladi. Xizmatdan javob
 
 [![Bir xil amallar bir holatda bitta, ikkinchi holatda ikkita buyurtmaga olib keladi](docs/replay.png)](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/#replay/GC0001/fresh/0/open)
 
-## Tajriba nimani ko‘rsatdi?
+## Vaqt natijaga qanday ta’sir qiladi?
+
+[Yangi tajribada](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/#timing/TC0001/0/after/timed) 512 ta qo‘shimcha yo‘nalish va 98 304 ta yangi yozuv bor. Buyurtma saqlangan bo‘lsa ham, tekshiruvda darhol ko‘rinmasligi mumkin. Boshqa xizmatda esa so‘rov kalitining amal qilish muddati tugagach, takroriy urinish ikkinchi buyurtmani yaratadi.
+
+Eski usul vaqt cheklovi bor 49 152 ta holatdan 3 072 tasini xato bo‘lsa ham muvaffaqiyatli deb baholadi. Yangi usul 6 144 ta holatda haqiqiy buyurtmalar sonini tekshirib, shu 3 072 ta xatoni topdi. Qolgan 18 432 ta xato aniqlanmay qoldi.
+
+Ikki tajribada jami **118 784 ta sun’iy yozuv**, 3 072 ta aeroport va 8 192 ta model qarori bor. [Natijalar](reports/timing/README.md) · [Tajriba tartibi](TIMING.md)
+
+## Dastlabki tajriba nimani ko‘rsatdi?
 
 5 120 ta sinov yozuvi orasida jurnal bir xil, yakuniy natija esa qarama-qarshi bo‘lgan **768 juft** bor. Faqat jurnalga qarab har safar aniq javob berishi shart bo‘lgan usul bu to‘plamda ko‘pi bilan **85%** aniqlikka erisha oladi.
 
@@ -25,7 +33,7 @@ Oxirgi usul natijani aniqlashga dalil yetmasa, javobni ochiq qoldiradi. U 2 560 
 
 Modellar to‘rtta amaldan birini tanladi. Tanlov muvaffaqiyatli deb hisoblanishi uchun birinchi so‘rov bajarilganida ham, bajarilmaganida ham aynan bitta to‘g‘ri buyurtma saqlanishi va yo‘lovchiga tasdiq berilishi kerak edi. SmolLM2 360M bu mezon bo‘yicha 28,2%, Qwen2.5 0.5B esa 49,3% natija ko‘rsatdi. Bu sonlar faqat ushbu simulyatsiya va javob variantlariga tegishli.
 
-## Ma’lumotlar va takrorlash
+## Dastlabki ma’lumotlar va tajribani takrorlash
 
 [OurAirports](https://ourairports.com/data/) manbasidan 2 048 ta haqiqiy aeroport haqidagi ma’lumotlar olindi. 1 024 ta yo‘nalish, narxlar, buyurtmalar va xizmat javoblari tajriba uchun sun’iy yaratildi. Jami 20 480 ta yozuvning 15 360 tasi o‘qitish, 5 120 tasi sinov uchun ajratilgan. Ikki to‘plamdagi aeroportlar takrorlanmaydi.
 

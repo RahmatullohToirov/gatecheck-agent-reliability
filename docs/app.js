@@ -295,13 +295,14 @@ function findings() {
 
 function render() {
   const [part,id,action,rotation,visibility]=location.hash.slice(1).split("/");
-  const pages=["replay","library","findings"];
+  const pages=["replay","library","findings","timing"];
   const next=pages.includes(part)?part:"replay";
   for (const page of pages) {
     $(page).hidden=next!==page;
     if (page===next) $(page+"-tab").setAttribute("aria-current","page");
     else $(page+"-tab").removeAttribute("aria-current");
   }
+  if (next==="timing") clockPage(id,action,rotation,visibility);
   if (next==="library") library(true);
   if (next==="findings") findings();
   if (next==="replay") {

@@ -13,7 +13,10 @@ python3.11 -m gatecheck.report
 diff -rq data/traces reproduced/traces
 diff -rq reports reproduced/reports
 cmp docs/data.js reproduced/data.js
+cmp docs/timing-data.js reproduced/timing-data.js
 ```
+
+For timing changes, run the [timing export and score checks](TIMING.md#4-reproduction) too. The complete browser export must agree byte for byte with the Python generator.
 
 The style and browser checks use optional development tools. Install them in a virtual environment.
 

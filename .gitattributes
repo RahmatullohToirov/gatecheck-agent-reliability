@@ -8,3 +8,8 @@ reports/*.tsv linguist-generated=true
 *.woff2 binary
 *.png binary
 data/models/swapped/*.jsonl linguist-generated=true
+data/timing/airports.csv linguist-generated=true
+data/timing/requests.jsonl linguist-generated=true
+data/timing/models/*/*.jsonl linguist-generated=true
+docs/timing-data.js linguist-generated=true
+reports/timing/*.tsv linguist-generated=true

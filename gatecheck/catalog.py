@@ -34,7 +34,7 @@ def lines(path):
             yield json.loads(line)
 
 
-def project(source):
+def project(source, count=COUNT):
     if hashlib.sha256(source.read_bytes()).hexdigest() != SHA:
         raise ValueError("Source snapshot checksum mismatch")
     with source.open(encoding="utf-8", newline="") as src:
@@ -57,18 +57,18 @@ def project(source):
             return (example.index(code), "")
         return (2, digest("gatecheck-v1/" + a["id"]))
 
-    subset = sorted(unique, key=rank)[: COUNT * 2]
-    if len(subset) != 2 * COUNT or tuple(a["iata_code"] for a in subset[:2]) != example:
+    subset = sorted(unique, key=rank)[: count * 2]
+    if len(subset) != 2 * count or tuple(a["iata_code"] for a in subset[:2]) != example:
         raise ValueError("Snapshot lacks required coverage")
     return subset
 
 
-def requests(airports):
-    if len(airports) != 2 * COUNT or any(
-        len({r[k] for r in airports}) != 2 * COUNT for k in ("id", "iata_code")
+def requests(airports, count=COUNT):
+    if len(airports) != 2 * count or any(
+        len({r[k] for r in airports}) != 2 * count for k in ("id", "iata_code")
     ):
-        raise ValueError("Expected 2,048 distinct airport IDs and IATA codes")
-    for i in range(COUNT):
+        raise ValueError(f"Expected {2 * count:,} distinct airport IDs and IATA codes")
+    for i in range(count):
         a, b = airports[2 * i : 2 * i + 2]
         seed = int(digest(a["id"] + "/" + b["id"])[:12], 16)
         yield dict(
@@ -97,12 +97,16 @@ def routes(folder=DATA):
 
 def build(source, folder):
     subset = project(source)
+    save_catalog(subset, requests(subset), folder)
+
+
+def save_catalog(subset, items, folder):
     folder.mkdir(parents=True, exist_ok=True)
     with (folder / "airports.csv").open("w", encoding="utf-8", newline="") as out:
         writer = csv.DictWriter(out, FIELDS, lineterminator="\n")
         writer.writeheader()
         writer.writerows(subset)
-    dump(requests(subset), folder / "requests.jsonl")
+    dump(items, folder / "requests.jsonl")
 
 
 if __name__ == "__main__":

@@ -248,5 +248,14 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, default=ROOT / "reproduced/reports")
     parser.add_argument("--site", type=Path, default=ROOT / "reproduced/data.js")
     parser.add_argument("--models", type=Path, default=DATA / "models")
+    parser.add_argument("--timing-models", type=Path, default=DATA / "timing/models")
     args = parser.parse_args()
+    from . import timing_report
+
     write_js(build(args.output, args.models), args.site)
+    timing_report.build(
+        args.output / "timing",
+        args.site.with_name("timing-data.js"),
+        args.models,
+        args.timing_models,
+    )

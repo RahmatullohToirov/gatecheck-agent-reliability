@@ -5,20 +5,34 @@ from contextlib import closing
 from pathlib import Path
 
 from .catalog import DATA, ROOT, lines, routes
-from .policy import MODELS, CONTEXT, THREADS, LETTERS, model_file, prompt, swap_contract
+from .policy import (
+    MODELS,
+    CONTEXT,
+    THREADS,
+    LETTERS,
+    model_file,
+    order,
+    prompt,
+    swap_contract,
+)
 
 
 def subset(requests):
-    # First 32 held-out requests contain 16 per contract. Cross each with all rotations.
+    # The pilot alternates contracts. Timing runs evaluate both on these same routes.
     return [r for r in requests if r["split"] == "test"][:32]
 
 
-def audit(name, path, folder, swap=False):
+def audit(
+    name, path, folder, swap=False, *, items=None, template=prompt, ordering=order
+):
     from llama_cpp import Llama
     from .analysis import choices
 
-    items = [swap_contract(r) if swap else r for r in routes()]
-    choices(name, [r for r in items if r["split"] == "test"], folder)
+    if items is None:
+        items = [
+            swap_contract(r) if swap else r for r in routes() if r["split"] == "test"
+        ]
+    choices(name, items, folder, template=template, ordering=ordering)
     stream = lines(folder / f"{name}.jsonl")
     metadata = next(stream)
     table = {(d["route"], d["rotation"]): d for d in stream}
@@ -42,7 +56,7 @@ def audit(name, path, folder, swap=False):
             raise ValueError("Letter vocabulary changed")
         for r in subset(items):
             sequences = [
-                model.tokenize(prompt(r, i).encode(), special=True, add_bos=False)
+                model.tokenize(template(r, i).encode(), special=True, add_bos=False)
                 for i in range(4)
             ]
             p = next(i for i, col in enumerate(zip(*sequences)) if len(set(col)) > 1)

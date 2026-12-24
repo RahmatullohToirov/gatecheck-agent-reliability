@@ -31,9 +31,17 @@ jobs:
           python -m gatecheck.report
           diff -ru reports reproduced/reports
           cmp docs/data.js reproduced/data.js
+          cmp docs/timing-data.js reproduced/timing-data.js
           python -m gatecheck.challenge export
           python -m gatecheck.challenge predict reproduced/observations.jsonl
           python -m gatecheck.challenge score reproduced/predictions.jsonl
+      - name: Verify timing traces, observation export and scores
+        run: |
+          python -m gatecheck.clockwork
+          python -m gatecheck.challenge --timing export
+          python -m gatecheck.challenge --timing predict reproduced/timing/observations.jsonl
+          python -m gatecheck.challenge --timing score reproduced/timing/predictions.jsonl
+          (cd reproduced/timing && sha256sum -c ../../data/timing/SHA256SUMS.txt)
       - name: Style
         if: matrix.python == '3.11'
         run: |

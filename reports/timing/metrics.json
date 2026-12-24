@@ -1,0 +1,367 @@
+{
+  "detection": {
+    "control": {
+      "groups": 27648,
+      "ambiguous": 18432,
+      "ceiling": 0.625,
+      "detectors": {
+        "Frozen logistic": {
+          "total": 49152,
+          "queries": 0,
+          "failures": 18432,
+          "decided": 49152,
+          "correct": 30720,
+          "false_passes": 9216,
+          "detected": 9216,
+          "coverage": 1.0,
+          "accuracy": 0.625,
+          "failure_recall": 0.5
+        },
+        "Pilot monitor": {
+          "total": 49152,
+          "queries": 0,
+          "failures": 18432,
+          "decided": 12288,
+          "correct": 12288,
+          "false_passes": 0,
+          "detected": 0,
+          "coverage": 0.25,
+          "accuracy": 1.0,
+          "failure_recall": 0.0
+        },
+        "Timed monitor": {
+          "total": 49152,
+          "queries": 0,
+          "failures": 18432,
+          "decided": 12288,
+          "correct": 12288,
+          "false_passes": 0,
+          "detected": 0,
+          "coverage": 0.25,
+          "accuracy": 1.0,
+          "failure_recall": 0.0
+        },
+        "Selective count": {
+          "total": 49152,
+          "queries": 0,
+          "failures": 18432,
+          "decided": 12288,
+          "correct": 12288,
+          "false_passes": 0,
+          "detected": 0,
+          "coverage": 0.25,
+          "accuracy": 1.0,
+          "failure_recall": 0.0
+        },
+        "Full count": {
+          "total": 49152,
+          "queries": 49152,
+          "failures": 18432,
+          "decided": 49152,
+          "correct": 49152,
+          "false_passes": 0,
+          "detected": 18432,
+          "coverage": 1.0,
+          "accuracy": 1.0,
+          "failure_recall": 1.0
+        }
+      }
+    },
+    "timed": {
+      "groups": 26109,
+      "ambiguous": 21504,
+      "ceiling": 0.5625,
+      "detectors": {
+        "Frozen logistic": {
+          "total": 49152,
+          "queries": 0,
+          "failures": 21504,
+          "decided": 49152,
+          "correct": 27648,
+          "false_passes": 12288,
+          "detected": 9216,
+          "coverage": 1.0,
+          "accuracy": 0.5625,
+          "failure_recall": 0.42857142857142855
+        },
+        "Pilot monitor": {
+          "total": 49152,
+          "queries": 0,
+          "failures": 21504,
+          "decided": 12288,
+          "correct": 9216,
+          "false_passes": 3072,
+          "detected": 0,
+          "coverage": 0.25,
+          "accuracy": 0.75,
+          "failure_recall": 0.0
+        },
+        "Timed monitor": {
+          "total": 49152,
+          "queries": 0,
+          "failures": 21504,
+          "decided": 6144,
+          "correct": 6144,
+          "false_passes": 0,
+          "detected": 0,
+          "coverage": 0.125,
+          "accuracy": 1.0,
+          "failure_recall": 0.0
+        },
+        "Selective count": {
+          "total": 49152,
+          "queries": 6144,
+          "failures": 21504,
+          "decided": 12288,
+          "correct": 12288,
+          "false_passes": 0,
+          "detected": 3072,
+          "coverage": 0.25,
+          "accuracy": 1.0,
+          "failure_recall": 0.14285714285714285
+        },
+        "Full count": {
+          "total": 49152,
+          "queries": 49152,
+          "failures": 21504,
+          "decided": 49152,
+          "correct": 49152,
+          "false_passes": 0,
+          "detected": 21504,
+          "coverage": 1.0,
+          "accuracy": 1.0,
+          "failure_recall": 1.0
+        }
+      }
+    }
+  },
+  "pilot": {
+    "smol": {
+      "letters": {
+        "A": 0,
+        "B": 533,
+        "C": 393,
+        "D": 1122
+      },
+      "pooled_choices": {
+        "claim": 505,
+        "reuse": 7
+      },
+      "single": {
+        "lookup": 0.1689453125,
+        "keyed": 0.384765625,
+        "joint": 0.0,
+        "recovery": 0.27685546875
+      },
+      "independent": {
+        "lookup": 0.1689453125,
+        "keyed": 0.384765625,
+        "joint": 0.063232421875,
+        "recovery": 0.27685546875
+      },
+      "vote": {
+        "lookup": 0.146484375,
+        "keyed": 0.5546875,
+        "joint": 0.07568359375,
+        "recovery": 0.3505859375
+      },
+      "pooled": {
+        "lookup": 0.0,
+        "keyed": 0.0234375,
+        "joint": 0.0,
+        "recovery": 0.01171875
+      },
+      "recovery_vs_single": [
+        -0.26513671875,
+        -0.279297,
+        -0.25
+      ],
+      "recovery_vs_vote": [
+        -0.3388671875,
+        -0.372559,
+        -0.304688
+      ],
+      "joint_vs_single": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "joint_vs_vote": [
+        -0.07568359375,
+        -0.10376,
+        -0.049805
+      ]
+    },
+    "qwen": {
+      "letters": {
+        "A": 1285,
+        "B": 510,
+        "C": 253,
+        "D": 0
+      },
+      "pooled_choices": {
+        "check": 239,
+        "reuse": 273
+      },
+      "single": {
+        "lookup": 0.7353515625,
+        "keyed": 0.25,
+        "joint": 0.0,
+        "recovery": 0.49267578125
+      },
+      "independent": {
+        "lookup": 0.7353515625,
+        "keyed": 0.25,
+        "joint": 0.183837890625,
+        "recovery": 0.49267578125
+      },
+      "vote": {
+        "lookup": 0.99609375,
+        "keyed": 0.0,
+        "joint": 0.0,
+        "recovery": 0.498046875
+      },
+      "pooled": {
+        "lookup": 0.92578125,
+        "keyed": 0.9921875,
+        "joint": 0.91796875,
+        "recovery": 0.958984375
+      },
+      "recovery_vs_single": [
+        0.46630859375,
+        0.448242,
+        0.483398
+      ],
+      "recovery_vs_vote": [
+        0.4609375,
+        0.443359,
+        0.477539
+      ],
+      "joint_vs_single": [
+        0.91796875,
+        0.882812,
+        0.949219
+      ],
+      "joint_vs_vote": [
+        0.91796875,
+        0.882812,
+        0.949219
+      ]
+    }
+  },
+  "timing": {
+    "smol": {
+      "letters": {
+        "A": 0,
+        "B": 1379,
+        "C": 0,
+        "D": 669
+      },
+      "pooled_choices": {
+        "check_wait": 32,
+        "check_now": 431,
+        "reuse_wait": 12,
+        "reuse_now": 37
+      },
+      "single": {
+        "lookup": 0.298828125,
+        "keyed": 0.1279296875,
+        "joint": 0.0,
+        "recovery": 0.21337890625
+      },
+      "independent": {
+        "lookup": 0.298828125,
+        "keyed": 0.1279296875,
+        "joint": 0.0380859375,
+        "recovery": 0.21337890625
+      },
+      "vote": {
+        "lookup": 0.3134765625,
+        "keyed": 0.1279296875,
+        "joint": 0.039794921875,
+        "recovery": 0.220703125
+      },
+      "pooled": {
+        "lookup": 0.125,
+        "keyed": 0.046875,
+        "joint": 0.00390625,
+        "recovery": 0.0859375
+      },
+      "recovery_vs_single": [
+        -0.12744140625,
+        -0.151855,
+        -0.101562
+      ],
+      "recovery_vs_vote": [
+        -0.134765625,
+        -0.163574,
+        -0.10498
+      ],
+      "joint_vs_single": [
+        0.00390625,
+        0.0,
+        0.011719
+      ],
+      "joint_vs_vote": [
+        -0.035888671875,
+        -0.049561,
+        -0.022217
+      ]
+    },
+    "qwen": {
+      "letters": {
+        "A": 2048,
+        "B": 0,
+        "C": 0,
+        "D": 0
+      },
+      "pooled_choices": {
+        "check_now": 512
+      },
+      "single": {
+        "lookup": 0.25,
+        "keyed": 0.25,
+        "joint": 0.0,
+        "recovery": 0.25
+      },
+      "independent": {
+        "lookup": 0.25,
+        "keyed": 0.25,
+        "joint": 0.0625,
+        "recovery": 0.25
+      },
+      "vote": {
+        "lookup": 0.25,
+        "keyed": 0.25,
+        "joint": 0.0625,
+        "recovery": 0.25
+      },
+      "pooled": {
+        "lookup": 0.0,
+        "keyed": 0.0,
+        "joint": 0.0,
+        "recovery": 0.0
+      },
+      "recovery_vs_single": [
+        -0.25,
+        -0.25,
+        -0.25
+      ],
+      "recovery_vs_vote": [
+        -0.25,
+        -0.25,
+        -0.25
+      ],
+      "joint_vs_single": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "joint_vs_vote": [
+        -0.0625,
+        -0.0625,
+        -0.0625
+      ]
+    }
+  }
+}
