@@ -32,6 +32,10 @@ jobs:
           diff -ru reports reproduced/reports
           cmp docs/data.js reproduced/data.js
           cmp docs/timing-data.js reproduced/timing-data.js
+          cmp docs/review-data.js reproduced/review-data.js
+          python -m gatecheck.review export
+          python -m gatecheck.review predict
+          python -m gatecheck.review score
           python -m gatecheck.challenge export
           python -m gatecheck.challenge predict reproduced/observations.jsonl
           python -m gatecheck.challenge score reproduced/predictions.jsonl

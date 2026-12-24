@@ -8,6 +8,12 @@ Agent Toshkentdan Istanbulga uchish uchun bitta joy band qiladi. Xizmatdan javob
 
 [![Bir xil amallar bir holatda bitta, ikkinchi holatda ikkita buyurtmaga olib keladi](docs/replay.png)](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/#replay/GC0001/fresh/0/open)
 
+## Xizmat xato qaytarmasa ham vazifa bajarilmay qolishi mumkinmi?
+
+[Sierra Research](https://github.com/sierra-research/tau2-bench) e’lon qilgan 4 448 ta sun’iy muloqot alohida tahlil qilindi. Muvaffaqiyatsiz yakunlangan 1 920 ta urinishning 1 516 tasida agent chaqirgan xizmatlar xato belgisini qaytarmagan. Aksincha, 424 ta urinishda xizmat xato qaytargan bo‘lsa ham, vazifa bajarilgan.
+
+[Yetti juft urinishni taqqoslang](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/review.html#pairs) yoki [tekshiriladigan urinishlar ulushini o‘zgartiring](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/review.html#budget). Jurnallardan suhbat matni va xizmatga yuborilgan qiymatlar olib tashlangan. Shu sababli amallar bir xil ko‘rinsa ham, natijalar farq qilishi mumkin. [Tahlil usuli](EXTERNAL.md) · [Natijalar](reports/external/README.md)
+
 ## Vaqt natijaga qanday ta’sir qiladi?
 
 [Yangi tajribada](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/#timing/TC0001/0/after/timed) 512 ta qo‘shimcha yo‘nalish va 98 304 ta yangi yozuv bor. Buyurtma saqlangan bo‘lsa ham, tekshiruvda darhol ko‘rinmasligi mumkin. Boshqa xizmatda esa so‘rov kalitining amal qilish muddati tugagach, takroriy urinish ikkinchi buyurtmani yaratadi.

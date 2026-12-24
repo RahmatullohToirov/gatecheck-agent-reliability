@@ -13,3 +13,6 @@ data/timing/requests.jsonl linguist-generated=true
 data/timing/models/*/*.jsonl linguist-generated=true
 docs/timing-data.js linguist-generated=true
 reports/timing/*.tsv linguist-generated=true
+data/tau/runs.jsonl linguist-generated=true
+docs/review-data.js linguist-generated=true
+reports/external/*.tsv linguist-generated=true

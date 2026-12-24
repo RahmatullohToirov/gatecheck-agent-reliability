@@ -2,13 +2,29 @@
 
 **Can an AI agent tell whether a timed-out booking went through?**
 
-[Open the interactive replay](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/) · [Try the timing lab](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/#timing/TC0001/0/after/timed) · [Get the data](data/README.md) · [Results](reports/timing/README.md) · [O‘zbekcha](README.uz.md)
+[Open the interactive replay](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/) · [Try the timing lab](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/#timing/TC0001/0/after/timed) · [Review external runs](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/review.html) · [Data](data/README.md) · [O‘zbekcha](README.uz.md)
 
 An agent books a flight from Tashkent to Istanbul. The tool times out. The agent retries with a new key, gets an OK and confirms the trip. The traveler could have **one reservation or two**. Every line of the agent's log looks the same in both cases.
 
 [![Gatecheck replay. The same timeout and retry produce one valid booking on the left and a duplicate on the right.](docs/replay.png)](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/#replay/GC0001/fresh/0/open)
 
 [Hide the booking records](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/#replay/GC0001/fresh/0/blind) and try to distinguish the outcomes. Then select **Follow the tool contract**. On this service, checking for an existing reservation resolves the ambiguity. On the next service, the agent has to reuse the original request key.
+
+## Does a tool error flag catch failed tasks?
+
+**1,516 of 1,920 failed tasks had no assistant tool error flag.** In a separate analysis of 4,448 published [τ²-bench](https://arxiv.org/abs/2506.07982) simulations, 424 successful runs also had at least one error flag. Upstream reward measures task completion and does not identify the cause of failure.
+
+| Domain | Runs | Failed | Failures with no error flag |
+|---|---:|---:|---:|
+| Airline | 800 | 369 | 326 |
+| Retail | 1,824 | 500 | 343 |
+| Telecom | 1,824 | 1,051 | 847 |
+
+[Compare seven complete pairs](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/review.html#pairs) where the same model attempted the same task and received opposite rewards despite identical recorded tool activity. The release strips conversation text and arguments, which can explain different outcomes.
+
+[Set a review budget](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/review.html#budget) to compare five ways of prioritizing runs. In airline, reviewing the busiest 20% of runs at six turns found 29.9% of failures. But comparing two attempts by the same model on the same task, call volume ranked the failed attempt higher just 50.6% of the time, counting ties as half.
+
+[External study](EXTERNAL.md) · [Source and license](data/README.md#external-agent-runs) · [Metrics and paired intervals](reports/external/README.md) · [Test your ranker](EXTERNAL.md#4-reproduce-or-submit-a-detector)
 
 ## What changes when timing matters?
 
@@ -73,7 +89,7 @@ Neither model chose the same action across all four option orders for any reques
 
 ## What is in the benchmark?
 
-The two studies use **3,072 distinct airport records** from [OurAirports](https://ourairports.com/data/). Flights, quotes, service contracts and actions are simulated. No live airline tools or customer data are involved.
+The two controlled studies use **3,072 distinct airport records** from [OurAirports](https://ourairports.com/data/). Flights, quotes, service contracts and actions are simulated. No live airline tools or customer data are involved.
 
 | Split | Requests | Traces | Use |
 |---|---:|---:|---|
@@ -111,9 +127,10 @@ diff -rq data/traces reproduced/traces
 diff -rq reports reproduced/reports
 cmp docs/data.js reproduced/data.js
 cmp docs/timing-data.js reproduced/timing-data.js
+cmp docs/review-data.js reproduced/review-data.js
 ```
 
-The last four commands are silent when files match. The [timing instructions](TIMING.md#4-reproduction) cover generating and scoring the additional 98,304 traces. Open [docs/index.html](docs/index.html) locally to use the replay offline. The [data card](data/README.md) covers rebuilding the airport snapshot. The [inference guide](METHODS.md#reproduce-the-model-runs) covers downloading verified model files, collecting fresh logits and auditing prefix reuse.
+The last five commands are silent when files match. The [timing instructions](TIMING.md#4-reproduction) cover generating and scoring the additional 98,304 traces. Open [docs/index.html](docs/index.html) locally to use the replay offline. The [data card](data/README.md) covers rebuilding the airport snapshot. The [inference guide](METHODS.md#reproduce-the-model-runs) covers downloading verified model files, collecting fresh logits and auditing prefix reuse.
 
 ### Evaluate your detector
 
@@ -133,8 +150,8 @@ The scorer applies each prediction to all matching traces. It checks for missing
 
 ## Scope and next experiments
 
-Both studies test controlled state changes and a single recovery decision. The trace scripts are synthetic. The models rank English options, and the contracts are unusually explicit. Airport diversity does not measure generalization to unfamiliar failures. Useful next experiments include paraphrasing each guarantee in isolation, varying the answer set, and modeling delayed commits or concurrent reservations. See [limitations and related work](METHODS.md#research-context-and-limits).
+The pilot and timing studies test controlled state changes and a single recovery decision. The trace scripts are synthetic. The models rank English options, and the contracts are unusually explicit. Airport diversity does not measure generalization to unfamiliar failures. Useful next experiments include paraphrasing each guarantee in isolation, varying the answer set, and modeling delayed commits or concurrent reservations. See [limitations and related work](METHODS.md#research-context-and-limits).
 
 [Contribute](CONTRIBUTING.md) · [Cite Gatecheck](CITATION.cff) · [MIT license](LICENSE) · [Download a release](https://github.com/RahmatullohToirov/gatecheck-agent-reliability/releases)
 
-The airport data is public domain. [Barlow Condensed](https://fontsource.org/fonts/barlow-condensed) and [DM Sans](https://fontsource.org/fonts/dm-sans) are bundled with their [SIL Open Font Licenses](docs/fonts). Model weights remain with their original publishers.
+The [external data projection](data/tau/) derives from [Sierra Research’s open-source release](https://github.com/sierra-research/tau2-bench/tree/37199f36924c8896f5e048360691f8476cd89ba1/data/tau2/results/final) under its [MIT license](data/tau/LICENSE). The airport data is public domain. [Barlow Condensed](https://fontsource.org/fonts/barlow-condensed) and [DM Sans](https://fontsource.org/fonts/dm-sans) are bundled with their [SIL Open Font Licenses](docs/fonts). Model weights remain with their original publishers.

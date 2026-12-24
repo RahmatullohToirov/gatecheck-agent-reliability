@@ -151,6 +151,54 @@ def check(t, url, width):
             assert hashlib.file_digest(src, "sha256").hexdigest() == expected
     assert not errors, errors
     assert not [u for u in network if not u.startswith("blob:")], network
+    network.clear()
+    t.locator("nav a[href='review.html']").click()
+    expect(t.locator("#position")).to_have_text("1 / 7")
+    t.evaluate("document.fonts.ready")
+    if url.startswith("file:"):
+        assert all(u.startswith("file:") for u in network)
+    network.clear()
+    expect(t.locator(".step.later")).to_have_count(0)
+    expect(t.locator(".result")).to_have_count(2)
+    t.locator("#forward").click()
+    expect(t.locator("#position")).to_have_text("2 / 7")
+    t.select_option("#pair-domain", "telecom")
+    expect(t.locator("#position")).to_have_text("No pairs")
+    expect(t.locator("#pair-content")).to_be_hidden()
+    t.select_option("#window", "six")
+    expect(t.locator("#position")).to_have_text("1 / 185")
+    with t.expect_download() as download:
+        t.locator("#save-pair").click()
+    a, b = [json.loads(line) for line in download.value.path().read_text().splitlines()]
+    assert a["turns"][:6] == b["turns"][:6] and a["failed"] != b["failed"]
+    t.select_option("#pair-domain", "all")
+    t.select_option("#window", "three")
+    expect(t.locator("#position")).to_have_text("1 / 1,168")
+    expect(t.locator("#budget-count")).to_contain_text("152 of 760")
+    t.select_option("#domain", "telecom")
+    t.select_option("#horizon", "end")
+    t.select_option("#capacity", label="50%")
+    expect(t.locator("#budget-count")).to_contain_text("911 of 1,821")
+    expect(t.locator(".ranking-row")).to_have_count(6)
+    if width == 1360:
+        with t.expect_download() as download:
+            t.locator("#download").click()
+        assert (
+            download.value.path().read_bytes()
+            == (ROOT / "data/tau/runs.jsonl").read_bytes()
+        )
+    t.select_option("#export-agent", "GPT-4.1 mini")
+    t.select_option("#export-domain", "airline")
+    expect(t.locator("#summary")).to_contain_text("200 runs")
+    with t.expect_download() as download:
+        t.locator("#download").click()
+    subset = [json.loads(x) for x in download.value.path().read_text().splitlines()]
+    assert len(subset) == 200 and all(
+        r["domain"] == "airline" and r["agent"] == "GPT-4.1 mini" for r in subset
+    )
+    fits(t)
+    assert not errors, errors
+    assert not [u for u in network if not u.startswith("blob:")], network
 
 
 if __name__ == "__main__":

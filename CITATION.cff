@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Cite the release and include the model configuration, detector inputs and evaluation split."
 title: "Gatecheck: Agent reliability under ambiguous tool outcomes"
 type: software
-version: "0.2.0"
+version: "0.3.0"
 date-released: 2026-12-24
 authors:
   - given-names: Rahmatulloh
@@ -16,3 +16,5 @@ keywords:
   - tool use
   - counterfactual evaluation
   - language models
+  - tool-use monitoring
+  - failure prediction

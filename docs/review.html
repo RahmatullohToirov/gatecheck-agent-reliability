@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gatecheck · External agent runs</title>
+<meta name="description" content="Inspect opposite outcomes from 4,448 published τ²-bench simulations and test five ways to prioritize human review.">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="review.css">
+<script defer src="review-data.js"></script>
+<script defer src="review.js"></script>
+</head>
+<body>
+<header>
+  <div class="top">
+    <a class="brand" href="index.html"><img src="mark.svg" width="33" height="33" alt="">GATECHECK</a>
+    <nav aria-label="External study"><a href="index.html">← Simulator</a><a href="#pairs">Matched trials</a><a href="#budget">Review budget</a><a href="#dataset">Data</a></nav>
+    <a class="external" href="https://github.com/RahmatullohToirov/gatecheck-agent-reliability/blob/main/EXTERNAL.md">Methods ↗</a>
+  </div>
+</header>
+<main>
+  <noscript>Open the <a href="https://github.com/RahmatullohToirov/gatecheck-agent-reliability/tree/main/reports/external">written report</a> for results without JavaScript.</noscript>
+  <section class="headline">
+    <div>
+      <div class="eyebrow">External study &nbsp; / &nbsp; τ²-bench</div>
+      <h1>Failure without<br><em>a flag.</em></h1>
+      <p>Across 4,448 published customer service simulations, the tools reported errors in just one in five failed runs. Another 424 runs succeeded despite a tool error.</p>
+    </div>
+    <div class="audit">
+      <span>FAILED RUNS &nbsp; / &nbsp; ALL DOMAINS</span>
+      <div class="fraction"><strong>1,516</strong> of 1,920</div>
+      <p>had no assistant tool error flag</p>
+      <div class="bar-grid" aria-hidden="true"></div>
+      <div class="key"><span>79% unflagged</span><span>21% flagged</span></div>
+    </div>
+  </section>
+  <section id="pairs">
+    <div class="eyebrow">01 &nbsp; / &nbsp; Matched trials</div>
+    <h2>Same tool history. Opposite rewards.</h2>
+    <p class="intro">Compare two attempts by the same model on the same task. Each pair has identical recorded tool names, return states and repeat indicators through the selected window. Conversation text and arguments are omitted.</p>
+    <div class="pair-selector">
+      <label>Match through<select id="window"><option value="end">Entire run</option><option value="six">Turn 6</option><option value="three">Turn 3</option></select></label>
+      <label>Domain<select id="pair-domain"><option value="all">All domains</option><option value="airline">Airline</option><option value="retail">Retail</option><option value="telecom">Telecom</option></select></label>
+      <div class="pair-controls"><button id="back" aria-label="Previous pair">←</button><strong id="position"></strong><button id="forward" aria-label="Next pair">→</button></div>
+    </div>
+    <div id="pair-content">
+      <div class="pair-heading"><strong id="subject"></strong><span id="task"></span></div>
+      <div id="attempts" role="region" aria-label="Matching assistant turns" tabindex="0" aria-live="polite"></div>
+      <div class="pair-hint"><p id="pair-note"></p><button id="save-pair" class="plain">Download pair ↓</button></div>
+    </div>
+    <p class="note">A zero reward is a failed task under the original evaluation. A matching history describes only the data displayed here. Conversation content, tool arguments, responses and customer actions can differ.</p>
+  </section>
+  <section id="budget">
+    <div class="eyebrow">02 &nbsp; / &nbsp; Review budget</div>
+    <h2>Which runs would you inspect?</h2>
+    <p class="intro">Set the share of runs a reviewer can check. Each method ranks the same runs using the selected observation window. Ties share the remaining places equally in expectation.</p>
+    <div class="pair-selector">
+      <label>Domain<select id="domain"><option value="airline">Airline</option><option value="retail">Retail</option><option value="telecom">Telecom</option></select></label>
+      <label>Information available<select id="horizon"><option value="six">First 6 assistant turns</option><option value="three">First 3 assistant turns</option><option value="end">Full run · retrospective</option></select></label>
+      <label>Review budget<select id="capacity"><option>5%</option><option>10%</option><option selected>20%</option><option>30%</option><option>50%</option></select></label>
+    </div>
+    <div class="review-box">
+      <p id="budget-count" role="status"></p>
+      <div id="ranking"></div>
+      <p id="reference" class="note"></p>
+    </div>
+    <p class="note">Cross-domain training excludes the selected domain. Within-domain training holds out whole tasks. Bars show the share of all failures found. Precision is the share of reviewed runs that failed. AUROC measures ranking across all cutoffs, with 0.5 indicating chance ranking.</p>
+  </section>
+  <section id="dataset">
+    <div class="eyebrow">03 &nbsp; / &nbsp; Data</div>
+    <h2>Four trials per model and task.</h2>
+    <p class="intro">Explore the June 2025 release from <a href="https://github.com/sierra-research/tau2-bench">Sierra Research</a>. All four models attempted the same 278 benchmark tasks. These are simulated interactions, and models provided both agent and customer messages.</p>
+    <div class="pair-selector">
+      <label>Domain<select id="export-domain"><option value="all">All domains</option><option value="airline">Airline</option><option value="retail">Retail</option><option value="telecom">Telecom</option></select></label>
+      <label>Agent<select id="export-agent"><option value="all">All models</option></select></label>
+      <button id="download">Download runs ↓</button>
+    </div>
+    <p id="summary" role="status"></p>
+    <p class="note">The export contains tool activity and binary outcome labels. It excludes conversation text, tool arguments and customer details. The original evaluations used several code revisions. These counts are descriptive.</p>
+    <div class="bottom-links"><a href="https://github.com/RahmatullohToirov/gatecheck-agent-reliability/tree/main/reports/external">Measurements and intervals ↗</a><a href="tau-license.txt">Sierra Research MIT license ↗</a></div>
+  </section>
+</main>
+<footer><span>Gatecheck &nbsp; / &nbsp; External evaluation</span><a href="index.html#timing">Try the timing lab →</a></footer>
+</body>
+</html>

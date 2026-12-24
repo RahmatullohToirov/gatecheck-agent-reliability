@@ -306,3 +306,12 @@ output{display:block;color:#c53c16;margin:10px 0}
 .clock-download .plain{font-size:14px}
 @media(max-width:400px){.clock-download>div{gap:0 12px}}
 #letter-counts{font:600 14px/1.7 var(--mono);margin:12px 0 18px;white-space:pre-wrap}
+@media(min-width:761px) and (max-width:970px){.top nav{gap:14px}.top nav a{font-size:14px}}
+nav .short{display:none}
+nav .extended{white-space:pre}
+@media(max-width:480px){
+  .top nav{gap:4px}
+  .top nav a{font-size:clamp(11px,3.45vw,14px)}
+  nav .short{display:inline}
+  nav .extended{display:none}
+}

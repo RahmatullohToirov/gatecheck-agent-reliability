@@ -1,6 +1,8 @@
 # Gatecheck data card
 
-**118,784 simulator traces · 1,536 requests · 3,072 airports · 8,192 model choices**
+**118,784 controlled simulator traces · 1,536 requests · 3,072 airports · 8,192 model choices**
+
+A separate [external study](#external-agent-runs) adds 4,448 published agent runs. The external rewards and controlled booking labels have different meanings. Report results separately.
 
 The [pilot](#pilot-files) and [timing extension](#timing-extension) have separate catalogs and evaluation protocols. The original training split belongs to the pilot. The timing study is entirely held out.
 
@@ -94,6 +96,24 @@ python3.11 -m gatecheck.timing catalog
 cmp data/timing/airports.csv reproduced/timing/airports.csv
 cmp data/timing/requests.jsonl reproduced/timing/requests.jsonl
 ```
+
+## External agent runs
+
+[Download the external study](https://github.com/RahmatullohToirov/gatecheck-agent-reliability/releases/download/v0.3.0/gatecheck-external.zip) · [Browse or filter the data](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/review.html#dataset) · [Read the evaluation protocol](../EXTERNAL.md)
+
+[The projected JSONL](tau/runs.jsonl) contains all 4,448 runs from 12 standard text result files in the [original τ²-bench release](https://github.com/sierra-research/tau2-bench/tree/37199f36924c8896f5e048360691f8476cd89ba1/data/tau2/results/final). These are model-generated customer service simulations. The [manifest](tau/sources.json) lists upstream file hashes and evaluator revisions. No raw messages, tool arguments, customer tools or tool output text are distributed here.
+
+| Field | Meaning |
+|---|---|
+| `domain`, `task` | Domain and stable shortened task digest for grouping |
+| `agent`, `trial` | Agent name and zero-based upstream trial index. The browser displays trials 1–4 |
+| `turns` | One list per assistant message. Empty lists represent messages with no tool calls |
+| `tool` | Assistant tool name |
+| `status` | `ok` or `error` from the upstream tool response, or `unreturned` for a call with no recorded reply |
+| `repeat` | Same tool and normalized arguments occurred earlier in this run |
+| `failed` | True if the historical upstream reward was zero |
+
+The full-log analysis uses all runs. The fixed-window comparison includes only the 4,398 runs reaching six assistant turns. Restrict models to the relevant prefix of `turns`. Use [the domain export](../EXTERNAL.md#4-reproduce-or-submit-a-detector) for training and evaluation. Cite [the original paper](https://arxiv.org/abs/2506.07982) and retain [Sierra Research's MIT notice](tau/LICENSE) with redistributed copies.
 
 ## Reuse
 

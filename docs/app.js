@@ -312,7 +312,7 @@ function render() {
     $("reveal").checked=visibility!=="blind";
     replay();
   }
-  document.title="Gatecheck · "+$(next+"-tab").textContent;
+  document.title="Gatecheck · "+$(next+"-tab").innerText;
   window.scrollTo(0,0);
   if (currentPage) document.querySelector("main").focus({preventScroll:true});
   currentPage=next;
