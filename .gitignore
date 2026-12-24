@@ -1,0 +1,11 @@
+.work/
+.sources/
+.models/
+.venv/
+__pycache__/
+.ruff_cache/
+*.gguf
+*.py[cod]
+.DS_Store
+reproduced/
+fresh/

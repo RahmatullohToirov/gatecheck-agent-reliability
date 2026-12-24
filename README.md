@@ -1,0 +1,113 @@
+# Gatecheck
+
+**Can an AI agent tell whether a timed-out booking went through?**
+
+[Open the interactive replay](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/) · [Inspect the dataset](data/README.md) · [Read the results](reports/README.md) · [O‘zbekcha](README.uz.md)
+
+An agent books a flight from Tashkent to Istanbul. The tool times out. The agent retries with a new key, gets an OK and confirms the trip. The traveler could have **one reservation or two**. Every line of the agent's log looks the same in both cases.
+
+[![Gatecheck replay. The same timeout and retry produce one valid booking on the left and a duplicate on the right.](docs/replay.png)](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/#replay/GC0001/fresh/0/open)
+
+[Hide the booking records](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/#replay/GC0001/fresh/0/blind) and try to distinguish the outcomes. Then select **Follow the tool contract**. On this service, checking for an existing reservation resolves the ambiguity. On the next service, the agent has to reuse the original request key.
+
+## What the experiment found
+
+**A full-coverage detector reading only the logs tops out at 85% on this test set.** In 768 pairs, exactly the same visible request and events have opposite outcomes. Even a perfect guess for every other example leaves 768 errors in 5,120 traces. A logistic regression trained on separate airports reached this ceiling. A monitor that tracks every possible state answered 70% of cases and was correct whenever it answered.
+
+| Detector input | Method | Coverage | Accuracy on decisions | Failures located |
+|---|---|---:|---:|---:|
+| Visible log | Flag any tool problem | 100% | 40% | — |
+| Visible log | Check acknowledged writes | 100% | 82.5% | — |
+| Visible log | Logistic regression | 100% | 85% | — |
+| Visible log | Track possible states | 70% | 100% | 1,792 / 2,560 |
+| Log **and actual final count** | Track possible states | 100% | 100% | 2,560 / 2,560 |
+
+The last detector gets extra information from the simulator. Its result depends on one isolated booking request and an accurate count.
+
+**The same detector can perform very differently when the timeout mix changes.** On timeout cases alone, the fitted model scores 85% if one in five timed-out writes committed. It falls to 40% if four in five committed. [Move the probability slider](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/#findings) or [see the derivation](METHODS.md#changing-the-probability-of-a-saved-booking).
+
+![On timeout cases, logistic accuracy decreases as more writes commit. The best possible log-only accuracy rises again above a 50% commit probability.](reports/sensitivity.svg)
+
+### Can a model recover safely?
+
+Two small instruction models ranked four actions. The simulator then ran each choice twice, once with the booking already saved and once without it. Success requires exactly one valid reservation and a confirmation in **both** worlds.
+
+| Policy | Success in both worlds | 95% interval | False confirmations per world |
+|---|---:|---:|---:|
+| Always check first | 50.0% | 43.8–56.2% | 0.0% |
+| Always reuse the key | 50.0% | 43.8–56.2% | 25.0% |
+| SmolLM2 360M Instruct Q8 | 28.2% | 26.1–30.5% | 29.9% |
+| Qwen2.5 0.5B Instruct Q8 | 49.3% | 46.3–52.3% | 12.5% |
+| Follow the two known contracts | 100% | 100–100% | 0.0% |
+
+Neither model chose the same action across all four option orders for any request. Qwen's paired difference from always reusing the key was −0.7 percentage points, with a 95% interval from −9.8 to +8.5. The intervals resample requests, keeping all orders and worlds together.
+
+**What happens if only the service guarantee changes?** Each primary decision has a [matched second run](reports/contracts.tsv). The correct action must switch from checking the record to reusing the key. SmolLM2 changed its choice in 43.3% of pairs and Qwen in 23.1%. Neither made the correct switch in any of its 1,024 pairs. For example, Qwen chose to check on both services 518 times, even though the keyed service has no lookup. [Inspect Qwen's choices for one request](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/#replay/GC0001/qwen/0/open) by expanding the option orders.
+
+[Full measurements](reports/README.md) · [Per-decision outcomes](reports/actions.tsv) · [Metrics JSON](reports/metrics.json) · [Experimental protocol](METHODS.md)
+
+## What is in the benchmark?
+
+The dataset uses **2,048 real airport records** from [OurAirports](https://ourairports.com/data/). Flights, quotes, service contracts and actions are simulated. No live airline tools or customer data are involved.
+
+| Split | Requests | Traces | Use |
+|---|---:|---:|---|
+| Train | 768 | 15,360 | Fit the detector |
+| Test | 256 | 5,120 | Evaluate detectors and recovery policies |
+
+Each of the 1,024 requests has 12 ordinary cases and four recovery actions in two timeout worlds. Train and test share no airport IDs or codes. The **4,096 model decisions** include two checkpoints, four answer orders and the original and swapped contracts for all 256 test requests. The recovery table uses the original contracts. [Explore the 5,120 test traces](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/#library) and download any filtered subset as JSONL.
+
+```mermaid
+flowchart LR
+  A[OurAirports snapshot] --> B[Disjoint route splits]
+  B --> C[Booking simulator]
+  B --> D[Two model policies]
+  D -->|Recovery action| C
+  C --> E[Visible tool events]
+  C --> F[Hidden booking ledger]
+  E --> G[Failure detectors]
+  G --> H[Scoring]
+  F -->|Ground truth| H
+  H --> I[Report and replay]
+```
+
+## Reproduce the study
+
+Clone the repository and use Python 3.11 or later. The simulator, detector training, scoring and replay of saved model outputs use the standard library. They run offline without API keys or a GPU.
+
+```bash
+git clone https://github.com/RahmatullohToirov/gatecheck-agent-reliability.git
+cd gatecheck-agent-reliability
+python3.11 -m unittest discover -s tests
+python3.11 -m gatecheck.simulator
+python3.11 -m gatecheck.report
+diff -rq data/traces reproduced/traces
+diff -rq reports reproduced/reports
+cmp docs/data.js reproduced/data.js
+```
+
+The last three commands are silent when files match. Open [docs/index.html](docs/index.html) locally to use the replay offline. The [data card](data/README.md) covers rebuilding the airport snapshot. The [inference guide](METHODS.md#reproduce-the-model-runs) covers downloading verified model files, collecting fresh logits and auditing prefix reuse.
+
+### Evaluate your detector
+
+```bash
+python3.11 -m gatecheck.challenge export
+python3.11 -m gatecheck.challenge predict reproduced/observations.jsonl
+python3.11 -m gatecheck.challenge score reproduced/predictions.jsonl
+```
+
+Replace the middle command with your own detector. The export contains 4,224 distinct observations with a content ID and `visible` only. Write one JSON object per ID. Use `pass`, `fail` or `unknown`. An optional `step` locates a failure with a one-based event number.
+
+```json
+{"id":"<copy the observation ID>","prediction":"fail","step":3}
+```
+
+The scorer applies each prediction to all matching traces. It checks for missing, duplicate or unexpected IDs. The reference monitor decides 3,584 traces and locates 1,792 failures. Labels are public, so this is a reproducibility exercise with an honor system for evaluation.
+
+## Scope and next experiments
+
+This pilot tests controlled state changes and a single recovery decision. The trace scripts are synthetic. The models rank English options, and the contracts are unusually explicit. Airport diversity does not measure generalization to unfamiliar failures. The next experiments should hold out entire failure types, vary the wording of tool descriptions and model delayed writes and stale reads. See [limitations and related work](METHODS.md#research-context-and-limits).
+
+[Contribute](CONTRIBUTING.md) · [Cite Gatecheck](CITATION.cff) · [MIT license](LICENSE) · [Download a release](https://github.com/RahmatullohToirov/gatecheck-agent-reliability/releases)
+
+The airport data is public domain. [Barlow Condensed](https://fontsource.org/fonts/barlow-condensed) and [DM Sans](https://fontsource.org/fonts/dm-sans) are bundled with their [SIL Open Font Licenses](docs/fonts). Model weights remain with their original publishers.

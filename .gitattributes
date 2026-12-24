@@ -1,0 +1,10 @@
+* text=auto eol=lf
+data/traces/*.jsonl linguist-generated=true
+data/models/*.jsonl linguist-generated=true
+data/requests.jsonl linguist-generated=true
+data/airports.csv linguist-generated=true
+docs/data.js linguist-generated=true
+reports/*.tsv linguist-generated=true
+*.woff2 binary
+*.png binary
+data/models/swapped/*.jsonl linguist-generated=true

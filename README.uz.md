@@ -1,0 +1,43 @@
+# Gatecheck
+
+**Band qilish xizmati vaqtida javob bermasa, agent buyurtma saqlanganini qanday biladi?**
+
+[Simulyatorni ochish](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/) · [Sinov ma’lumotlari](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/#library) · [Tajriba natijalari](reports/README.md) · [English](README.md)
+
+Agent Toshkentdan Istanbulga uchish uchun bitta joy band qiladi. Xizmatdan javob vaqtida kelmaydi. Agent so‘rovni yangi kalit bilan takrorlaydi va tasdiq oladi. Birinchi so‘rov ham bajarilgan bo‘lsa, yo‘lovchi uchun ikkita joy band qilingan bo‘ladi. Har ikki holatda ham agent ko‘radigan amallar jurnali bir xil.
+
+[![Bir xil amallar bir holatda bitta, ikkinchi holatda ikkita buyurtmaga olib keladi](docs/replay.png)](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/#replay/GC0001/fresh/0/open)
+
+## Tajriba nimani ko‘rsatdi?
+
+5 120 ta sinov yozuvi orasida jurnal bir xil, yakuniy natija esa qarama-qarshi bo‘lgan **768 juft** bor. Faqat jurnalga qarab har safar aniq javob berishi shart bo‘lgan usul bu to‘plamda ko‘pi bilan **85%** aniqlikka erisha oladi.
+
+| Usul | Javob berilgan holatlar ulushi | Shu javoblarning aniqligi |
+|---|---:|---:|
+| Xizmatdagi har qanday uzilishni xato deb hisoblash | 100% | 40% |
+| Tasdiqlangan yozuvlarni tekshirish | 100% | 82,5% |
+| Logistik regressiya | 100% | 85% |
+| Barcha mumkin bo‘lgan holatlarni kuzatish | 70% | 100% |
+
+Oxirgi usul natijani aniqlashga dalil yetmasa, javobni ochiq qoldiradi. U 2 560 ta xatoning 1 792 tasida xato yuz bergan qadamni aniq topdi.
+
+**Qaysi amal xavfsiz?** Birinchi xizmatda buyurtma borligini tekshirish mumkin. Ikkinchisida tekshirish imkoni yo‘q, lekin bir xil kalit bilan qayta so‘rov yuborilsa, takroriy buyurtma yaratilmaydi. [Ikki xizmatni taqqoslang](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/#replay/GC0001/contract/0/open).
+
+Modellar to‘rtta amaldan birini tanladi. Tanlov muvaffaqiyatli deb hisoblanishi uchun birinchi so‘rov bajarilganida ham, bajarilmaganida ham aynan bitta to‘g‘ri buyurtma saqlanishi va yo‘lovchiga tasdiq berilishi kerak edi. SmolLM2 360M bu mezon bo‘yicha 28,2%, Qwen2.5 0.5B esa 49,3% natija ko‘rsatdi. Bu sonlar faqat ushbu simulyatsiya va javob variantlariga tegishli.
+
+## Ma’lumotlar va takrorlash
+
+[OurAirports](https://ourairports.com/data/) manbasidan 2 048 ta haqiqiy aeroport haqidagi ma’lumotlar olindi. 1 024 ta yo‘nalish, narxlar, buyurtmalar va xizmat javoblari tajriba uchun sun’iy yaratildi. Jami 20 480 ta yozuvning 15 360 tasi o‘qitish, 5 120 tasi sinov uchun ajratilgan. Ikki to‘plamdagi aeroportlar takrorlanmaydi.
+
+Saqlangan model natijalari bilan tajribani takrorlash uchun Python 3.11 yoki yangiroq versiya yetarli.
+
+```bash
+git clone https://github.com/RahmatullohToirov/gatecheck-agent-reliability.git
+cd gatecheck-agent-reliability
+python3.11 -m unittest discover -s tests
+python3.11 -m gatecheck.simulator
+python3.11 -m gatecheck.report
+diff -rq reports reproduced/reports
+```
+
+`docs/index.html` faylini brauzerda ochib, simulyatordan internetsiz foydalanish mumkin. [Ma’lumotlar tavsifi](data/README.md), [tajriba usuli va cheklovlar](METHODS.md), [iqtibos uchun ma’lumot](CITATION.cff) va [MIT litsenziyasi](LICENSE) bilan tanishing.

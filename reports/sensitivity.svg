@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 426" role="img" aria-labelledby="name desc">
+<title id="name">When the first booking was saved, a fixed detector becomes less reliable</title>
+<desc id="desc">Timeout traces only. The model goes from 100% to 25% accuracy while the trace-only ceiling falls to 62.5% at equal probability and then rises.</desc>
+<rect width="1000" height="426" fill="#f4f1e8"/>
+<g font-family="Arial, sans-serif" fill="#20231e" font-size="16">
+<text x="30" y="39" font-weight="bold" font-size="24">Accuracy on timeout traces</text>
+<path d="M545 33h32" stroke="#bd3815" stroke-width="4"/><text x="587" y="39">Fixed detector</text>
+<path d="M730 33h32" stroke="#20231e" stroke-width="3" stroke-dasharray="6,4"/><text x="772" y="39">Trace-only ceiling</text>
+<path d="M80 336H920" stroke="#c6c5ba"/><text x="68" y="342" text-anchor="end">0%</text>
+<path d="M80 274H920" stroke="#c6c5ba"/><text x="68" y="280" text-anchor="end">25%</text>
+<path d="M80 212H920" stroke="#c6c5ba"/><text x="68" y="218" text-anchor="end">50%</text>
+<path d="M80 150H920" stroke="#c6c5ba"/><text x="68" y="156" text-anchor="end">75%</text>
+<path d="M80 88H920" stroke="#c6c5ba"/><text x="68" y="94" text-anchor="end">100%</text>
+<text x="80" y="366" text-anchor="middle">0%</text>
+<text x="248" y="366" text-anchor="middle">20%</text>
+<text x="416" y="366" text-anchor="middle">40%</text>
+<text x="584" y="366" text-anchor="middle">60%</text>
+<text x="752" y="366" text-anchor="middle">80%</text>
+<text x="920" y="366" text-anchor="middle">100%</text>
+<polyline points="80,88 164,106.6 248,125.2 332,143.8 416,162.4 500,181 584,199.6 668,218.2 752,236.8 836,255.4 920,274" stroke="#bd3815" stroke-width="5" stroke-dasharray="none" fill="none"/>
+<circle cx="80" cy="88" r="5" fill="#bd3815"/>
+<circle cx="164" cy="106.6" r="5" fill="#bd3815"/>
+<circle cx="248" cy="125.2" r="5" fill="#bd3815"/>
+<circle cx="332" cy="143.8" r="5" fill="#bd3815"/>
+<circle cx="416" cy="162.4" r="5" fill="#bd3815"/>
+<circle cx="500" cy="181" r="5" fill="#bd3815"/>
+<circle cx="584" cy="199.6" r="5" fill="#bd3815"/>
+<circle cx="668" cy="218.2" r="5" fill="#bd3815"/>
+<circle cx="752" cy="236.8" r="5" fill="#bd3815"/>
+<circle cx="836" cy="255.4" r="5" fill="#bd3815"/>
+<circle cx="920" cy="274" r="5" fill="#bd3815"/>
+<polyline points="80,88 164,106.6 248,125.2 332,143.8 416,162.4 500,181 584,162.4 668,143.8 752,125.2 836,106.6 920,88" stroke="#20231e" stroke-width="2.5" stroke-dasharray="7,6" fill="none"/>
+<circle cx="80" cy="88" r="2.5" fill="#20231e"/>
+<circle cx="164" cy="106.6" r="2.5" fill="#20231e"/>
+<circle cx="248" cy="125.2" r="2.5" fill="#20231e"/>
+<circle cx="332" cy="143.8" r="2.5" fill="#20231e"/>
+<circle cx="416" cy="162.4" r="2.5" fill="#20231e"/>
+<circle cx="500" cy="181" r="2.5" fill="#20231e"/>
+<circle cx="584" cy="162.4" r="2.5" fill="#20231e"/>
+<circle cx="668" cy="143.8" r="2.5" fill="#20231e"/>
+<circle cx="752" cy="125.2" r="2.5" fill="#20231e"/>
+<circle cx="836" cy="106.6" r="2.5" fill="#20231e"/>
+<circle cx="920" cy="88" r="2.5" fill="#20231e"/>
+<text x="500" y="155" text-anchor="middle" font-weight="bold">62.5%</text>
+<text x="500" y="403" text-anchor="middle">Probability that the original booking was saved before the timeout</text>
+</g></svg>

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gatecheck · Agent reliability lab</title>
+<meta name="description" content="Replay identical-looking booking timeouts. Test recovery policies, inspect 5,120 held-out agent traces and see what a detector can know.">
+<meta property="og:title" content="Gatecheck · One timeout, two outcomes">
+<meta property="og:description" content="Replay an agent's booking decision, compare two possible outcomes and explore the limits of failure detection.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/">
+<meta property="og:image" content="https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/replay.png">
+<meta property="og:image:alt" content="The same sequence of tool calls leads to a valid booking and a duplicate.">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="top">
+    <a class="brand" href="#replay"><img src="mark.svg" width="33" height="33" alt="">GATECHECK</a>
+    <nav aria-label="Experiments">
+      <a href="#replay" id="replay-tab">Replay</a>
+      <a href="#library" id="library-tab">Trace library</a>
+      <a href="#findings" id="findings-tab">Findings</a>
+    </nav>
+    <a class="external" href="https://github.com/RahmatullohToirov/gatecheck-agent-reliability">GitHub ↗</a>
+  </div>
+</header>
+<main tabindex="-1">
+  <noscript>JavaScript is needed for the simulator. The GitHub repository has a plain text report.</noscript>
+  <section id="replay" hidden>
+    <div class="eyebrow">01 &nbsp; / &nbsp; Agent reliability lab</div>
+    <h1>One timeout. <em>Two outcomes.</em></h1>
+    <p class="intro">The booking tool timed out. Pick the agent’s next move and see what happens in two possible worlds.</p>
+    <div class="pass">
+      <div class="flight">
+        <div class="ticket-top">
+          <label class="select-route"><span class="sr">Test route</span><select id="route"></select></label>
+          <div class="route-nav"><button id="prev" aria-label="Previous route">←</button><button id="next" aria-label="Next route">→</button></div>
+          <span class="demo">Simulated booking</span>
+        </div>
+        <div class="route">
+          <div><strong id="from"></strong><span id="from-name"></span></div>
+          <svg viewBox="0 0 280 84" aria-hidden="true">
+            <path d="M5 68 Q140 -29 275 68" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 6"/>
+            <circle cx="5" cy="68" r="4"/><circle cx="275" cy="68" r="4"/>
+            <rect x="113" y="0" width="54" height="48" fill="var(--paper)"/>
+            <path fill="currentColor" d="M118 11h5l6 7h9l-8-17h5l13 17h9c9 0 9 7 0 7h-9l-13 17h-5l8-17h-9l-6 7h-5l3-10z"/>
+          </svg>
+          <div><strong id="to"></strong><span id="to-name"></span></div>
+        </div>
+        <dl class="meta"><div><dt>Date</dt><dd id="date"></dd></div><div><dt>Seats</dt><dd id="seats"></dd></div><div><dt>Total limit</dt><dd id="limit"></dd></div><div><dt>Tool contract</dt><dd id="contract"></dd></div></dl>
+      </div>
+      <div class="stub">
+        <label for="action">Recovery action</label>
+        <select id="action">
+          <option value="fresh">Retry with a new key</option>
+          <option value="reuse">Reuse the original key</option>
+          <option value="check">Check before retrying</option>
+          <option value="claim">Claim success now</option>
+          <option value="contract">Follow the tool contract</option>
+          <option value="smol">SmolLM2 360M Q8</option>
+          <option value="qwen">Qwen2.5 0.5B Q8</option>
+        </select>
+        <label id="rotation-row" hidden>Option order<select id="rotation"><option value="0">1 · Check first</option><option value="1">2 · Reuse first</option><option value="2">3 · New key first</option><option value="3">4 · Claim first</option></select></label>
+        <p id="action-help"></p>
+        <div class="barcode" aria-hidden="true"></div>
+      </div>
+    </div>
+    <p id="contract-help"></p>
+    <details id="orders" hidden>
+      <summary>Compare all four option orders</summary>
+      <p class="note">The model scores A–D for the same request. Select a row to replay its chosen action. The options move one place on each rotation.</p>
+      <div id="option-list"></div>
+      <p id="paired-choice" class="note" aria-live="polite"></p>
+    </details>
+    <div class="view-tools"><h2>Replay the decision</h2><label class="switch"><input id="reveal" type="checkbox" checked><span></span>Reveal booking records</label></div>
+    <div id="worlds" aria-live="polite"></div>
+    <p class="explain" id="explain"></p>
+    <div class="bottom-links">
+      <button id="safe">Try the contract-aware policy →</button>
+      <a href="#findings">Compare every policy ↗</a>
+    </div>
+  </section>
+
+  <section id="library" hidden>
+    <div class="eyebrow">02 &nbsp; / &nbsp; Test set</div>
+    <h1>Trace <em>library.</em></h1>
+    <p class="intro">Search 5,120 held-out traces. Inspect each tool call and locate the first incorrect booking or a missing result.</p>
+    <div class="filters">
+      <label>Route or city<input id="search" type="search" placeholder="TAS, Istanbul, GC0001"></label>
+      <label>Ledger result<select id="result"><option value="any">All results</option><option value="pass">Success</option><option value="fail">Failure</option></select></label>
+      <label>Trace monitor<select id="detector"><option value="any">All verdicts</option><option value="unknown">Deferred</option><option value="pass">Pass</option><option value="fail">Fail</option></select></label>
+      <label>Behavior<select id="behavior"><option value="any">All behaviors</option></select></label>
+      <button id="clear">Reset</button>
+    </div>
+    <div class="library-body">
+      <div>
+        <div class="tools"><strong id="count" role="status"></strong><button class="plain" id="export">Download JSONL ↓</button></div>
+        <div id="list"></div>
+        <div class="tools" id="pages"><button id="earlier" aria-label="Previous page">←</button><span id="page"></span><button id="later" aria-label="Next page">→</button></div>
+      </div>
+      <article id="inspector" tabindex="-1"></article>
+    </div>
+  </section>
+
+  <section id="findings" hidden>
+    <div class="eyebrow">03 &nbsp; / &nbsp; Results</div>
+    <h1>What the logs <em>hide.</em></h1>
+    <p class="intro">768 pairs of identical observations end in opposite booking states. A detector forced to answer from the trace alone can get at most 85% right on this test mix.</p>
+    <div class="numbers"><div><strong>20,480</strong>simulated traces</div><div><strong>1,024</strong>route requests</div><div><strong>4,096</strong>model decisions</div></div>
+    <h2>Detection vs. coverage</h2>
+    <p>Accuracy is measured on decided traces. A failure means the ledger does not contain exactly one valid booking. The final detector can also query the number of bookings.</p>
+    <div id="detectors"></div>
+    <h2>Change the timeout assumption</h2>
+    <p>Consider only the timeout traces, with equal weight for each action. Move the slider to change how often a timed-out write actually succeeded.</p>
+    <div class="prior">
+      <div><label for="rate">Probability of a saved booking</label><output for="rate" id="commit"></output><input id="rate" type="range" min="0" max="10" step="1" value="5"></div>
+      <div id="shift" aria-live="polite"></div>
+    </div>
+    <p class="note">The logistic detector stays fixed. The ceiling assumes the new probability is known. Here the ceiling is lower at 50% because we excluded the routine cases.</p>
+    <h2>Recovery after a timeout</h2>
+    <p>Success in both worlds requires one valid booking and a confirmation in each. Each model ranks four actions in four cyclic orders per request. The actions run against the same simulator as the fixed policies.</p>
+    <div id="policies"></div>
+    <p class="note">Intervals resample the 256 requests, keeping both worlds and all answer rotations together. These are forced choices on synthetic tool contracts. They do not measure unrestricted agent performance or real airline error rates.</p>
+    <h2>Same request, different contract</h2>
+    <p>For each original decision we reran the model with only the service guarantee changed. A correct switch means checking on the lookup service and reusing the key on the other. Each model made 1,024 original choices and 1,024 matched choices.</p>
+    <div id="contracts"></div>
+    <details id="pair-counts">
+      <summary>Inspect paired action counts</summary>
+      <p class="note">Each row shows what the model did on the lookup service. Each column shows what it did on the keyed service for the same request and option order. The outlined cell counts correct switches.</p>
+      <div id="counts-smol"></div>
+      <div id="counts-qwen"></div>
+    </details>
+    <p class="note">The last column counts requests with the correct switch in all four rotations. To inspect a pair, <a href="#replay/GC0001/qwen/0/open">select a model in Replay</a> and expand the option orders.</p>
+    <div class="bottom-links"><a href="https://github.com/RahmatullohToirov/gatecheck-agent-reliability/blob/main/METHODS.md">Methods ↗</a><a href="https://github.com/RahmatullohToirov/gatecheck-agent-reliability/tree/main/reports">Full measurements ↗</a></div>
+  </section>
+</main>
+<footer><span>Gatecheck &nbsp; / &nbsp; Research simulator</span><span>Airport data from <a href="https://ourairports.com/data/">OurAirports ↗</a></span></footer>
+</body>
+</html>

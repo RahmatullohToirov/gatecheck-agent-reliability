@@ -1,0 +1,56 @@
+name: Benchmark
+"on":
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    strategy:
+      matrix:
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Test contracts, simulation, inference replay and scoring
+        run: python -m unittest discover -s tests -v
+      - name: Verify generated files byte for byte
+        run: |
+          python -m gatecheck.simulator
+          diff -ru data/traces reproduced/traces
+          python -m gatecheck.report
+          diff -ru reports reproduced/reports
+          cmp docs/data.js reproduced/data.js
+          python -m gatecheck.challenge export
+          python -m gatecheck.challenge predict reproduced/observations.jsonl
+          python -m gatecheck.challenge score reproduced/predictions.jsonl
+      - name: Style
+        if: matrix.python == '3.11'
+        run: |
+          python -m pip install ruff==0.14.10
+          ruff check gatecheck tests
+          ruff format --check gatecheck tests
+
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.11"
+      - run: python -m pip install playwright==1.50.0
+      - run: python -m playwright install chromium --only-shell
+      - run: python tests/browser.py

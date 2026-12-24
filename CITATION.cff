@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Cite the release and include the model configuration, detector inputs and evaluation split."
+title: "Gatecheck: Agent reliability under ambiguous tool outcomes"
+type: software
+authors:
+  - given-names: Rahmatulloh
+    family-names: Toirov
+repository-code: "https://github.com/RahmatullohToirov/gatecheck-agent-reliability"
+url: "https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/"
+license: MIT
+keywords:
+  - agent reliability
+  - failure detection
+  - tool use
+  - counterfactual evaluation
+  - language models
