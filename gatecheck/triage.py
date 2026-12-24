@@ -140,6 +140,12 @@ def split(rows, groups, domain, fold=None):
     return train, test
 
 
+def export_weight(value):
+    """Normalize the sign of rounded zero for byte-identical JSON across libm builds."""
+    rounded = round(value, 10)
+    return 0.0 if rounded == 0 else rounded
+
+
 def predict(rows, groups, horizon):
     xs = [features(r["turns"][:horizon]) for r in rows]
     data = [(x, r["failed"]) for x, r in zip(xs, rows, strict=True)]
@@ -154,7 +160,7 @@ def predict(rows, groups, horizon):
             w = fit(data[i] for i in train)
             label = "transfer" if fold is None else "within"
             fits[f"{domain}/{label}/{fold if fold is not None else 'all'}"] = dict(
-                train=len(train), test=len(test), weights=[round(v, 10) for v in w]
+                train=len(train), test=len(test), weights=[export_weight(v) for v in w]
             )
             for i in test:
                 preds[i][label] = round(probability(w, xs[i]), 8)

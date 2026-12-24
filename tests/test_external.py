@@ -81,6 +81,13 @@ class ProjectionTests(unittest.TestCase):
 
 
 class RankTests(unittest.TestCase):
+    def test_coefficient_serialization_normalizes_zero_only(self):
+        self.assertEqual(
+            json.dumps([triage.export_weight(x) for x in (1e-13, -1e-13, -0.0, 0.0)]),
+            "[0.0, 0.0, 0.0, 0.0]",
+        )
+        self.assertEqual(triage.export_weight(-0.0731289613), -0.0731289613)
+
     def test_auc_matches_pairwise_definition(self):
         xs = [0.5, 0.2, 0.6, 0.5, 0.5, 0.2, 0.1]
         ys = [True, True, False, False, True, False, False]
