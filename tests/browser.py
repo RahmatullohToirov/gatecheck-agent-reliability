@@ -21,6 +21,7 @@ def check(t, url, width):
     t.on("request", lambda r: network.append(r.url))
     t.set_viewport_size({"width": width, "height": 980})
     t.goto(url)
+    assert "Gatecheck — AI Agent Reliability Benchmark" in t.title()
     t.evaluate("document.fonts.ready")
     if url.startswith("file:"):
         assert all(u.startswith("file:") for u in network)

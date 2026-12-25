@@ -1,8 +1,10 @@
-# Gatecheck
+# Gatecheck — AI Agent Reliability Benchmark
 
 **How much can an agent’s tool history tell us about success?**
 
-Gatecheck is an offline benchmark for detecting failed actions and measuring how reliably agents recover. It combines a booking simulator with an independent analysis of published customer service simulations. Every interactive view runs locally after download.
+An agent books a flight. Its tool times out, then a retry succeeds. Is there one reservation or two? [Try the replay with the records hidden](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/#replay/GC0001/fresh/0/blind), then reveal the booking records. Two outcomes can produce the same visible tool history.
+
+Gatecheck tests when agents can detect failures, which recovery policies prevent duplicates and how consistently agents succeed on repeated tasks. The booking simulator and analyses of published customer service runs work offline.
 
 [Open the lab](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/) · [Run the experiments](#reproduce-the-study) · [Data card](data/README.md) · [Download v0.5.0](https://github.com/RahmatullohToirov/gatecheck-agent-reliability/releases/tag/v0.5.0) · [O‘zbekcha](README.uz.md)
 
@@ -26,7 +28,7 @@ On 114 telecom tasks, o4-mini worked alone without a supplied plan. With a detai
 
 ## One timeout, two outcomes
 
-An agent books a flight from Tashkent to Istanbul. The tool times out. The agent retries with a new key, gets an OK and confirms the trip. The traveler could have **one reservation or two**. Every line of the agent's log looks the same in both cases.
+In the Tashkent–Istanbul replay, the first request can commit before the connection fails. Retrying with a fresh key then creates a second booking. If the first request never committed, that same retry creates the only booking. A detector that sees only the identical logs must give both cases the same prediction.
 
 [![Gatecheck replay. The same timeout and retry produce one valid booking on the left and a duplicate on the right.](docs/replay.png)](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/#replay/GC0001/fresh/0/open)
 
