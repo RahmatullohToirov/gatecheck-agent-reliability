@@ -8,6 +8,8 @@ Gatecheck tests when agents can detect failures, which recovery policies prevent
 
 [Open the lab](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/) · [Run the experiments](#reproduce-the-study) · [Data card](data/README.md) · [Download v0.5.0](https://github.com/RahmatullohToirov/gatecheck-agent-reliability/releases/tag/v0.5.0) · [O‘zbekcha](README.uz.md)
 
+[Try Gatecheck Lab](https://huggingface.co/spaces/RahmatullohToirov/gatecheck-lab) in English or Uzbek, [load the booking traces](https://huggingface.co/datasets/RahmatullohToirov/gatecheck-agent-reliability) or [test the booking risk model](https://huggingface.co/RahmatullohToirov/gatecheck-booking-risk). The model card compares a learned detector with an exact rule in a separate two-timeout simulation.
+
 | Research question | Evidence | Explore | Methods |
 |---|---:|---|---|
 | Can success rates hide inconsistent behavior? | 7,296 telecom runs | [Compare four attempts](https://rahmatullohtoirov.github.io/gatecheck-agent-reliability/reliability.html) | [Repeatability](RELIABILITY.md) |
