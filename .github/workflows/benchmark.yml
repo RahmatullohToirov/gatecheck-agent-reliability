@@ -20,7 +20,8 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install the pinned audit wheel
-        run: python -m pip install --only-binary=:all: --no-deps --require-hashes -r checks/requirements.txt
+        run: |
+          python -m pip install --only-binary=:all: --no-deps --require-hashes -r checks/requirements.txt
       - name: Compare exports to source rewards and enumerate trial subsets
         run: python -m unittest discover -s checks -v
 
