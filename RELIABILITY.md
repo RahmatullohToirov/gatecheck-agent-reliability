@@ -79,6 +79,22 @@ for policy, tasks in counts.items():
     print(policy, tasks.total(), sum(n > 0 for n in tasks.values()), sum(n == 4 for n in tasks.values()))
 ```
 
+### Audit the exported rewards and curves
+
+The [standalone check](checks/audit_reliability.py) reads both committed JSONL projections directly. It pairs standard and workflow rewards by task and trial within each agent, control and plan. It uses [EvalIntegrity](https://pypi.org/project/evalintegrity-audit/0.3.0/) to check those pairs against both TSV files, including the four individual trial columns in each task row. A swap between two attempts can preserve the task score and still fail this check.
+
+For each task it enumerates the subsets of one, two, three and four attempts. It counts how many subsets have every attempt successful and how many have at least one success. This gives 128 point estimates across 16 conditions. The audit compares them to the eight-decimal values in `metrics.json` with absolute tolerance 0.000000005. It also checks each denominator against the expected number of subsets.
+
+Run the optional checks in an isolated environment with Python 3.11 or newer.
+
+```sh
+python3.11 -m venv .work/reliability-check
+.work/reliability-check/bin/python -m pip install --require-hashes --only-binary=:all: --no-deps -r checks/requirements.txt
+.work/reliability-check/bin/python -m unittest discover -s checks -v
+```
+
+The tests use temporary files for six deliberately corrupted examples. The audit reads all 7,296 recorded rewards without importing the report generator. It shares the same source projections, so an upstream labeling error could affect both calculations. It does not check the confidence intervals, detector outputs or original transcripts. The main simulator and scoring tools still use the Python standard library.
+
 ### Optional source verification
 
 This downloads about 382 MB from GitHub into `.sources/tau/` on a cold cache. Two files are shared with the [original rebuild](EXTERNAL.md#optional-upstream-rebuild). Use `--source /path/to/results/final` with an existing copy.

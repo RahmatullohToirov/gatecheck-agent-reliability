@@ -23,6 +23,8 @@ python3.11 -m gatecheck.coordination --export
 (cd reproduced/coordination && shasum -a 256 -c ../../data/coordination/SHA256SUMS.txt)
 ```
 
+For edits to the reliability exports, also run the [separate reward and curve checks](RELIABILITY.md#audit-the-exported-rewards-and-curves).
+
 For timing changes, run the [timing export and score checks](TIMING.md#4-reproduction) too. The complete browser export must agree byte for byte with the Python generator.
 
 The style and browser checks use optional development tools. Install them in a virtual environment.
